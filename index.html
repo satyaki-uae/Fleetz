@@ -54,7 +54,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Nastaliq Urdu", "Noto Sans Devanagari", "Noto Sans Bengali", "Helvetica Neue", Arial, sans-serif;
     }
 
     body {
@@ -191,7 +191,7 @@
       min-width: 158px;
       flex-shrink: 0;
       transition: all 0.18s ease;
-      text-align: left;
+      text-align: start;
     }
 
     .role-tab:hover {
@@ -298,7 +298,7 @@
       max-width: 100%;
     }
 
-    /* 6"-7" Mobile Frame (390 x 844) */
+    /* 6"-7" Mobile Frame (396 x 780) */
     .device-shell.mode-mobile {
       width: 396px;
       min-height: 780px;
@@ -306,7 +306,7 @@
       border-width: 12px;
     }
 
-    /* 10" Tablet Frame (820 x 1060) */
+    /* 10" Tablet Frame (820 x 760) */
     .device-shell.mode-tablet {
       width: 820px;
       min-height: 760px;
@@ -314,7 +314,7 @@
       border-width: 11px;
     }
 
-    /* 14" Laptop / Desktop Frame (1320 x 800) */
+    /* 14" Laptop / Desktop Frame (1320 x 740) */
     .device-shell.mode-desktop {
       width: 1320px;
       min-height: 740px;
@@ -347,11 +347,11 @@
     .app-header {
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-hairline);
-      padding: 12px 16px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -371,15 +371,16 @@
       background: var(--bg-alabaster);
       color: var(--text-primary);
       border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 12.5px;
+      padding: 6px 8px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       position: relative;
       transition: all 0.15s ease;
+      flex-shrink: 0;
     }
 
     .icon-btn:hover {
@@ -393,14 +394,14 @@
       font-size: 10px;
       font-weight: 800;
       border-radius: 999px;
-      padding: 1px 6px;
+      padding: 1px 5px;
     }
 
     .app-body {
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       flex: 1;
     }
 
@@ -408,7 +409,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 13px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -436,7 +437,7 @@
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: var(--gold-dark);
       margin-bottom: 6px;
     }
@@ -444,22 +445,21 @@
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
 
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
 
-    /* Responsive adaptation inside mobile mode */
     .mode-mobile .grid-3,
     .mode-mobile .grid-4 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -482,8 +482,8 @@
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 13px;
+      padding: 9px 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -533,24 +533,24 @@
     }
 
     .btn-sm {
-      padding: 6px 10px;
+      padding: 6px 9px;
       font-size: 11.5px;
       border-radius: 8px;
     }
 
     .input-field, .select-field {
       width: 100%;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border-radius: 9px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 13px;
+      font-size: 12.5px;
       margin-top: 4px;
     }
 
     .input-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--text-secondary);
       display: block;
@@ -566,44 +566,57 @@
       background: var(--bg-alabaster);
       color: var(--text-secondary);
       font-weight: 700;
-      text-align: left;
-      padding: 8px 10px;
+      text-align: start;
+      padding: 8px 9px;
       border-bottom: 1px solid var(--border-hairline);
     }
 
     table.data-table td {
-      padding: 8px 10px;
+      padding: 8px 9px;
       border-bottom: 1px solid var(--border-hairline);
       color: var(--text-primary);
       vertical-align: middle;
     }
 
     .pill-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      background: var(--bg-alabaster);
-      padding: 4px;
-      border-radius: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--bg-surface);
+      padding: 5px;
+      border-radius: 11px;
       border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill-tabs-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pill-tabs-5 {
+      grid-template-columns: repeat(5, 1fr);
     }
 
     .pill-tab {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
-      padding: 6px 11px;
+      padding: 7px 4px;
       border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       color: var(--text-secondary);
       cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .pill-tab.active {
-      background: var(--bg-surface);
-      color: var(--gold-dark);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      border: 1px solid var(--gold-border);
+      background: var(--bg-gold-soft);
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border-color: var(--gold-border);
     }
 
     .kpi-value {
@@ -619,7 +632,6 @@
       margin-top: 2px;
     }
 
-    /* Captain Home 4-Button Grid */
     .captain-4-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -630,12 +642,12 @@
       background: var(--bg-surface);
       border: 1.5px solid var(--border-hairline);
       border-radius: 14px;
-      padding: 18px 12px;
+      padding: 16px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
       transition: all 0.16s ease;
       text-align: center;
@@ -648,8 +660,8 @@
     }
 
     .captain-tile-icon {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       background: var(--bg-gold-soft);
       border: 1px solid var(--gold-border);
@@ -677,7 +689,7 @@
     .notif-item {
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      border-left: 4px solid #D9820B;
+      border-inline-start: 4px solid #D9820B;
       border-radius: 9px;
       padding: 9px 11px;
       font-size: 12px;
@@ -685,11 +697,29 @@
     }
 
     .notif-item.urgent {
-      border-left-color: var(--red-primary);
+      border-inline-start-color: var(--red-primary);
       background: var(--bg-red-soft);
     }
 
-    /* Toast feedback banner */
+    .misc-section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--gold-border);
+    }
+
+    .entry-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-top: 6px;
+      font-size: 11.5px;
+    }
+
     .toast-banner {
       position: fixed;
       bottom: 20px;
@@ -708,12 +738,6 @@
       max-width: 380px;
       border-left: 4px solid var(--gold-primary);
     }
-
-    /* RTL support for Arabic/Urdu preview */
-    [dir="rtl"] .notif-item {
-      border-left: 1px solid var(--border-hairline);
-      border-right: 4px solid #D9820B;
-    }
   </style>
 </head>
 <body>
@@ -727,7 +751,7 @@
       <div>
         <div class="brand-title">
           FleetGuard Dubai — Interactive Figma Prototype
-          <span class="badge badge-core">Modular v1.0</span>
+          <span class="badge badge-core">Modular v1.1</span>
         </div>
         <div class="brand-sub">RTA-Approved Luxury Limousine Fleet Operating System • Phase 1 Basic Core + Phase 2/3 Expansion Previews</div>
       </div>
@@ -837,7 +861,7 @@
       </div>
     </div>
 
-    <!-- Optional Collapsible Hosting & Sharing Modal Banner -->
+    <!-- Collapsible Hosting & Sharing Banner -->
     <div id="hosting-help-box" class="card card-gold" style="display:none; width:100%; max-width:1320px; margin-bottom:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
         <div class="section-label" style="margin:0;">How to Host & Share This Browser Prototype With Anyone</div>
@@ -845,16 +869,16 @@
       </div>
       <div class="grid-3" style="font-size:12px; color:var(--text-secondary);">
         <div>
-          <strong style="color:var(--text-primary);">1. Instant Static Web Link (Recommended):</strong><br/>
-          Upload this single HTML file to <strong>Netlify Drop</strong>, <strong>Vercel</strong>, <strong>GitHub Pages</strong>, or <strong>Firebase Hosting</strong> to get an instant public URL (`https://fleetguard-demo.web.app`) that opens directly in any mobile or desktop browser.
+          <strong style="color:var(--text-primary);">1. GitHub Pages / Netlify / Vercel:</strong><br/>
+          Paste this complete HTML file into your `index.html` on GitHub Pages (or drag onto Netlify Drop) to get a public URL that opens directly on mobile, tablet, and laptop browsers.
         </div>
         <div>
           <strong style="color:var(--text-primary);">2. Google Cloud Storage Web Hosting:</strong><br/>
-          Create a public Google Cloud Storage bucket (`storage.googleapis.com/fleetguard-demo/index.html`) to host directly inside your Google ecosystem with zero server cost.
+          Upload as `index.html` in a public Google Cloud Storage bucket (`storage.googleapis.com/<bucket>/index.html`) inside your Google Cloud environment.
         </div>
         <div>
           <strong style="color:var(--text-primary);">3. Google Drive + Local Demo:</strong><br/>
-          Store this file in Google Drive for team version control and restricted sharing; recipients can download and double-click to open offline in Chrome/Safari with full interactivity.
+          Store this file in Google Drive for version history and sharing; recipients can download and double-click to run offline in Chrome/Safari with full interactivity.
         </div>
       </div>
     </div>
@@ -863,7 +887,7 @@
     <div class="device-shell mode-mobile" id="device-shell">
       <div class="device-notch">
         <span>9:41 AM • Etisalat 5G</span>
-        <span id="notch-device-tag">6.1" Smartphone Frame</span>
+        <span id="notch-device-tag">6.1"–6.7" Smartphone Frame (396×780)</span>
         <span>100% 🔋</span>
       </div>
       <div class="device-viewport" id="app-viewport" dir="ltr">
@@ -884,12 +908,25 @@
       lang: 'EN',
       // Captain Sub-State
       captainScreen: 'home', // 'home' | 'duty' | 'self' | 'vehicle' | 'support' | 'settings'
-      dutyTab: 'schedule',   // 'schedule' | 'shift' | 'business'
+      dutyTab: 'schedule',   // 'schedule' | 'shift' | 'business' | 'expenses'
       selfTab: 'basic',      // 'basic' | 'earnings' | 'km' | 'legal' | 'request'
       vehicleTab: 'basic',   // 'basic' | 'compliance' | 'report'
       shiftState: 'active',  // 'active' | 'takeover' | 'handover'
       discrepancyEscalated: false,
       ocrVerified: false,
+      // Business & Expenses interactive state
+      bizUber: 420,
+      bizBolt: 285,
+      bizYango: 190,
+      bizPos: 150,
+      miscEntries: [
+        { type: 'Direct Charge', note: 'Hotel VIP airport transfer', amt: 150 }
+      ],
+      expenseEntries: [
+        { cat: 'Fuel', station: 'ENOC Sheikh Zayed Rd', amt: 115, photo: true },
+        { cat: 'Car Washing', station: 'Al Quoz Executive Wash', amt: 45, photo: true }
+      ],
+      expensePhotoAttached: false,
       // Manager Sub-State
       managerDiscrepancyResolved: false,
       // Ops Sub-State
@@ -906,7 +943,7 @@
       },
       captain: {
         title: '1. Captain (Driver) — Mobile Companion',
-        module: 'Phase 1: Basic Core (Active) — Shifts, Takeover/Handover, Business OCR, Earnings & Vehicle',
+        module: 'Phase 1: Basic Core (Active) — Schedule, Shift, Business (+Misc) & Expenses',
         recommended: 'mobile',
         recommendedLabel: '6"–7" Mobile (Primary Field Device)'
       },
@@ -948,13 +985,520 @@
       }
     };
 
+    /* ==========================================================================
+       COMPLETE 6-LANGUAGE TRANSLATION DICTIONARY (EN, UR, AR, HI, BN, TL)
+       ========================================================================== */
     const translations = {
-      EN: { dir: 'ltr', greeting: 'Welcome, Capt. Tariq Al-Mansoori', cab: 'Cab #DXB-L-4082 • Lexus ES 300h', duty: 'DUTY', self: 'Self', vehicle: 'Vehicle', support: 'Support', signout: 'Sign Out from App' },
-      UR: { dir: 'rtl', greeting: 'خوش آمدید، کیپٹن طارق المنصوری', cab: 'کیب #DXB-L-4082 • لیکسس ES 300h', duty: 'ڈی ذوٹی (DUTY)', self: 'ذاتی (Self)', vehicle: 'گاڑی (Vehicle)', support: 'مدد (Support)', signout: 'ایپ سے سائن آؤٹ کریں' },
-      AR: { dir: 'rtl', greeting: 'مرحباً، كابتن طارق المنصوري', cab: 'مركبة #DXB-L-4082 • لكزس ES 300h', duty: 'المناوبة (DUTY)', self: 'الملف الشخصي', vehicle: 'المركبة', support: 'الدعم', signout: 'تسجيل الخروج من التطبيق' },
-      HI: { dir: 'ltr', greeting: 'स्वागत है, कैप्टन तारिक अल-मंसूरी', cab: 'कैब #DXB-L-4082 • लेक्सस ES 300h', duty: 'ड्यूटी (DUTY)', self: 'स्वयं (Self)', vehicle: 'वाहन (Vehicle)', support: 'सहायता (Support)', signout: 'ऐप से साइन आउट करें' },
-      BN: { dir: 'ltr', greeting: 'স্বাগতম, ক্যাপ্টেন তারিক আল-মানসুরি', cab: 'ক্যাব #DXB-L-4082 • লেক্সাস ES 300h', duty: 'ডিউটি (DUTY)', self: 'নিজস্ব (Self)', vehicle: 'গাড়ি (Vehicle)', support: 'সহায়তা (Support)', signout: 'অ্যাপ থেকে সাইন আউট করুন' },
-      TL: { dir: 'ltr', greeting: 'Maligayang pagdating, Capt. Tariq Al-Mansoori', cab: 'Cab #DXB-L-4082 • Lexus ES 300h', duty: 'DUTY', self: 'Sarili (Self)', vehicle: 'Sasakyan', support: 'Suporta', signout: 'Mag-sign Out sa App' }
+      EN: {
+        dir: 'ltr',
+        bleConnected: 'Teltonika FMC003 BLE Connected',
+        greeting: 'Welcome, Capt. Tariq Al-Mansoori',
+        cab: 'Cab #DXB-L-4082 • Lexus ES 300h',
+        activeShiftTag: 'Active Shift • SHIFT-A (06:00 – 18:00)',
+        permitValid: 'RTA Permit: Valid • Allocated: 12h 00m',
+        onDuty: 'On Duty',
+        duty: 'DUTY',
+        dutySub: 'Schedule • Shift • Business • Expenses',
+        self: 'Self',
+        selfSub: 'KYC • Earnings • KM • Request',
+        vehicle: 'Vehicle',
+        vehicleSub: 'Specs • Compliances • Report',
+        support: 'Support',
+        supportSub: 'HR • Tech • Ops + AI Hotspots',
+        signout: 'Sign Out from App',
+        notifTitle: 'Notifications & Action Alerts',
+        unreadBadge: '2 Unread',
+        notif1Title: '🔄 Incoming Shift Takeover Ready (Tap to Open)',
+        notif1Desc: 'Outgoing Capt. Bilal logged Handover at Dubai Marina Walk (Odo: 48,214 KM). Verify photo + BLE proximity.',
+        notif2Title: '⚠️ Daily Compliance Reminder (Driver + Manager + Ops)',
+        notif2Desc: 'RTA Limousine Card renewal due in 14 days. Daily alerts active until renewed.',
+        // Duty Tabs
+        tabSchedule: '📅 Schedule',
+        tabShift: "🔄 SHIFT-'A'",
+        tabBusiness: '💰 Business',
+        tabExpenses: '🧾 Expenses',
+        // Schedule
+        rosterHeader: 'Roster & Allocated Shift Hours',
+        startDate: 'Start Date',
+        endDate: 'End Date',
+        colDate: 'Date',
+        colShift: 'Shift',
+        colStartEnd: 'Start–End',
+        colAlloc: 'Alloc.',
+        offDay: 'Off-Day',
+        exportPdf: '📄 Export PDF',
+        reqOffDay: '🗓️ Request Off-Day / Holiday',
+        // Shift
+        shiftHeader: 'Dynamic Shift Actions (Color-Coded by Cashflow)',
+        startShift: '▶ Start Shift',
+        shiftTakeover: '🔄 Shift Takeover',
+        shiftHandover: '🤝 Shift Handover',
+        endShift: '⏹ End Shift',
+        captureOdo: '📷 Capture Fresh Odo Photo',
+        simGap: '⚠️ Simulate +2 KM Gap',
+        activeShiftSummary: 'Current Active Shift: SHIFT-A — Login: 06:02 AM • Start Odo: 48,214 KM • Live FMC003 Odo: 48,342 KM (+128 KM)',
+        // Business + Miscellaneous
+        bizHeader: 'Daily App Business Entry + OCR Verification',
+        uberLbl: 'Uber (AED)',
+        boltLbl: 'Bolt (AED)',
+        yangoLbl: 'Yango / Zed (AED)',
+        posLbl: 'PoS / Corporate (AED)',
+        snapOcr: '🧾 Snap App Screenshot (OCR)',
+        submitBiz: '✓ Submit Business',
+        ocrPassed: '✅ OCR Cross-Check Passed: Date, Captain Name & Cab Plate verified.',
+        miscHeader: 'Miscellaneous Business / Usage (Ad Hoc, Family & Friends)',
+        miscTypeLbl: 'Miscellaneous Type',
+        miscTypes: ['Ad Hoc Trip', 'Direct Charge', 'Family Use', 'Friends Use', 'Staff / Other'],
+        miscAmtLbl: 'Amount / Value (AED)',
+        miscNoteLbl: 'Person / Reference / Remarks',
+        miscNotePh: 'e.g., Direct hotel guest or family outing',
+        addMiscBtn: '+ Add Miscellaneous Entry',
+        loggedMiscTitle: 'Logged Miscellaneous Entries',
+        // Expenses
+        expHeader: 'Shift & Cab Expenses (Fuel, Servicing, Maintenance, Wash)',
+        expCatLbl: 'Expense Category',
+        expCats: ['Fuel', 'Servicing', 'Maintenance', 'Car Washing', 'EV Charging', 'Salik / Toll', 'Parking / Tyre'],
+        expAmtLbl: 'Amount (AED)',
+        expRefLbl: 'Receipt / Station / Workshop',
+        expRefPh: 'e.g., ENOC Sheikh Zayed Rd / Executive Wash',
+        snapExpPhoto: '📷 Snap Receipt / Condition Photo',
+        addExpBtn: '+ Add Expense to Duty',
+        loggedExpTitle: 'Logged Duty Expenses',
+        // Self, Vehicle, Support, Settings
+        selfBasic: 'Basic',
+        selfEarnings: 'Earnings',
+        selfKm: 'KM',
+        selfLegal: 'Legal',
+        selfRequest: 'Request',
+        vehBasic: 'Basic Info',
+        vehComp: 'Compliances',
+        vehReport: 'Report',
+        supHeader: 'Multi-Department Support Desk (HR / Tech / Ops)',
+        supDescPh: 'Describe your issue...',
+        supSubmit: 'Submit Ticket',
+        aiHotspotHeader: '✨ AI Ride-Demand Guidance (Next 30 Mins • 5 KM Radius)',
+        backHome: '← Back to Home'
+      },
+      UR: {
+        dir: 'rtl',
+        bleConnected: 'ٹیلٹونیکا FMC003 BLE منسلک ہے',
+        greeting: 'خوش آمدید، کیپٹن طارق المنصوری',
+        cab: 'کیب #DXB-L-4082 • لیکسس ES 300h',
+        activeShiftTag: 'فعال شفٹ • شفٹ-A (06:00 – 18:00)',
+        permitValid: 'RTA پرمٹ: درست • مقررہ وقت: 12 گھنٹے',
+        onDuty: 'ڈیوٹی پر',
+        duty: 'ڈیوٹی (DUTY)',
+        dutySub: 'شیڈول • شفٹ • بزنس • اخراجات',
+        self: 'ذاتی (Self)',
+        selfSub: 'شناخت • کمائی • کلومیٹر • درخواست',
+        vehicle: 'گاڑی (Vehicle)',
+        vehicleSub: 'تفصیلات • کمپلائنس • رپورٹ',
+        support: 'مدد (Support)',
+        supportSub: 'HR • ٹیک • آپریشنز + AI ہاٹ اسپاٹ',
+        signout: 'ایپ سے سائن آؤٹ کریں',
+        notifTitle: 'اطلاعات اور الرٹس',
+        unreadBadge: '2 غیر پڑھے',
+        notif1Title: '🔄 اگلی شفٹ ٹیک اوور تیار ہے (کھولنے کے لیے دبائیں)',
+        notif1Desc: 'کیپٹن بلال نے دبئی مرینا واک پر ہینڈ اوور درج کیا (اوڈومیٹر: 48,214 KM)۔ تصویر اور BLE تصدیق کریں۔',
+        notif2Title: '⚠️ روزانہ کمپلائنس یاد دہانی (ڈرائیور + منیجر + آپریشنز)',
+        notif2Desc: 'RTA لیموزین کارڈ کی تجدید 14 دن میں واجب ہے۔ تجدید تک روزانہ الرٹ جاری رہیں گے۔',
+        tabSchedule: '📅 شیڈول',
+        tabShift: "🔄 شفٹ-'A'",
+        tabBusiness: '💰 بزنس',
+        tabExpenses: '🧾 اخراجات',
+        rosterHeader: 'روسٹر اور مقررہ شفٹ اوقات',
+        startDate: 'شروع کی تاریخ',
+        endDate: 'اختتام کی تاریخ',
+        colDate: 'تاریخ',
+        colShift: 'شفٹ',
+        colStartEnd: 'وقت',
+        colAlloc: 'گھنٹے',
+        offDay: 'چھٹی',
+        exportPdf: '📄 پی ڈی ایف برآمد کریں',
+        reqOffDay: '🗓️ چھٹی / آف ڈے کی درخواست',
+        shiftHeader: 'شفٹ کے اقدامات (آمدنی اور اخراجات کے رنگ)',
+        startShift: '▶ شفٹ شروع کریں',
+        shiftTakeover: '🔄 شفٹ ٹیک اوور',
+        shiftHandover: '🤝 شفٹ ہینڈ اوور',
+        endShift: '⏹ شفٹ ختم کریں',
+        captureOdo: '📷 اوڈومیٹر کی تازہ تصویر لیں',
+        simGap: '⚠️ +2 KM فرق چیک کریں',
+        activeShiftSummary: 'موجودہ شفٹ: SHIFT-A — لاگ ان: 06:02 AM • ابتدائی اوڈو: 48,214 KM • لائیو اوڈو: 48,342 KM (+128 KM)',
+        bizHeader: 'روزانہ ایپ بزنس انٹری + OCR تصدیق',
+        uberLbl: 'اوبر (AED)',
+        boltLbl: 'بولٹ (AED)',
+        yangoLbl: 'یانگو / زیڈ (AED)',
+        posLbl: 'PoS / کارپوریٹ (AED)',
+        snapOcr: '🧾 ایپ اسکرین شاٹ لیں (OCR)',
+        submitBiz: '✓ بزنس جمع کریں',
+        ocrPassed: '✅ OCR تصدیق مکمل: تاریخ، کیپٹن کا نام اور کیب نمبر درست ہیں۔',
+        miscHeader: 'متفرق بزنس / استعمال (ایڈہاک، فیملی اور دوست)',
+        miscTypeLbl: 'متفرق قسم',
+        miscTypes: ['ایڈہاک ٹرپ', 'ڈائریکٹ چارج', 'فیملی استعمال', 'دوستوں کا استعمال', 'اسٹاف / دیگر'],
+        miscAmtLbl: 'رقم / مالیت (AED)',
+        miscNoteLbl: 'شخص / حوالہ / تفصیل',
+        miscNotePh: 'مثلاً: ڈائریکٹ ہوٹل گیسٹ یا فیملی استعمال',
+        addMiscBtn: '+ متفرق انٹری شامل کریں',
+        loggedMiscTitle: 'درج شدہ متفرق انٹریاں',
+        expHeader: 'شفٹ اور کیب اخراجات (ایندھن، سروسنگ، مرمت، واش)',
+        expCatLbl: 'اخراجات کی قسم',
+        expCats: ['ایندھن (Fuel)', 'سروسنگ', 'مرمت / مینٹیننس', 'کار واشنگ', 'EV چارجنگ', 'سالک / ٹول', 'پارکنگ / ٹائر'],
+        expAmtLbl: 'رقم (AED)',
+        expRefLbl: 'رسید / اسٹیشن / ورکشاپ',
+        expRefPh: 'مثلاً: ENOC شیخ زاید روڈ / کار واش',
+        snapExpPhoto: '📷 رسید / گاڑی کی تصویر لیں',
+        addExpBtn: '+ ڈیوٹی میں خرچ شامل کریں',
+        loggedExpTitle: 'درج شدہ ڈیوٹی اخراجات',
+        selfBasic: 'بنیادی',
+        selfEarnings: 'کمائی',
+        selfKm: 'کلومیٹر',
+        selfLegal: 'دستاویزات',
+        selfRequest: 'درخواست',
+        vehBasic: 'گاڑی کی معلومات',
+        vehComp: 'کمپلائنس',
+        vehReport: 'رپورٹ',
+        supHeader: 'ملٹی ڈپارٹمنٹ سپورٹ ڈیسک (HR / ٹیک / آپریشنز)',
+        supDescPh: 'اپنا مسئلہ لکھیں...',
+        supSubmit: 'ٹکٹ جمع کریں',
+        aiHotspotHeader: '✨ AI رائیڈ ڈیمانڈ رہنمائی (اگلے 30 منٹ • 5 کلومیٹر)',
+        backHome: '← ہوم اسکرین پر واپس جائیں'
+      },
+      AR: {
+        dir: 'rtl',
+        bleConnected: 'تلتونيكا FMC003 BLE متصل',
+        greeting: 'مرحباً، كابتن طارق المنصوري',
+        cab: 'مركبة #DXB-L-4082 • لكزس ES 300h',
+        activeShiftTag: 'وردية نشطة • وردية-A (06:00 – 18:00)',
+        permitValid: 'تصريح RTA: ساري • الساعات المخصصة: 12 ساعة',
+        onDuty: 'على رأس العمل',
+        duty: 'المناوبة (DUTY)',
+        dutySub: 'الجدول • الوردية • الإيرادات • المصروفات',
+        self: 'الملف الشخصي',
+        selfSub: 'الهوية • الأرباح • الكيلومترات • الطلبات',
+        vehicle: 'المركبة',
+        vehicleSub: 'المواصفات • التراخيص • البلاغات',
+        support: 'الدعم',
+        supportSub: 'الموارد البشرية • التقنية • العمليات',
+        signout: 'تسجيل الخروج من التطبيق',
+        notifTitle: 'الإشعارات والتنبيهات',
+        unreadBadge: '2 غير مقروء',
+        notif1Title: '🔄 استلام الوردية جاهز (اضغط للفتح)',
+        notif1Desc: 'سجّل الكابتن بلال التسليم في دبي مارينا ووك (العداد: 48,214 كم). تحقق بالصورة وبلوتوث.',
+        notif2Title: '⚠️ تذكير يومي بالتراخيص (السائق + المدير + العمليات)',
+        notif2Desc: 'تجديد بطاقة RTA مستحق خلال 14 يوماً. التنبيهات اليومية نشطة حتى التجديد.',
+        tabSchedule: '📅 الجدول',
+        tabShift: "🔄 وردية-'A'",
+        tabBusiness: '💰 الإيرادات',
+        tabExpenses: '🧾 المصروفات',
+        rosterHeader: 'جدول الورديات والساعات المخصصة',
+        startDate: 'تاريخ البدء',
+        endDate: 'تاريخ الانتهاء',
+        colDate: 'التاريخ',
+        colShift: 'الوردية',
+        colStartEnd: 'الوقت',
+        colAlloc: 'الساعات',
+        offDay: 'إجازة',
+        exportPdf: '📄 تصدير PDF',
+        reqOffDay: '🗓️ طلب يوم راحة / إجازة',
+        shiftHeader: 'إجراءات الوردية الحية',
+        startShift: '▶ بدء الوردية',
+        shiftTakeover: '🔄 استلام المركبة',
+        shiftHandover: '🤝 تسليم المركبة',
+        endShift: '⏹ إنهاء الوردية',
+        captureOdo: '📷 تصوير العداد مباشرة',
+        simGap: '⚠️ محاكاة فرق +2 كم',
+        activeShiftSummary: 'الوردية الحالية: SHIFT-A — الدخول: 06:02 ص • عداد البدء: 48,214 كم • العداد الحالي: 48,342 كم (+128 كم)',
+        bizHeader: 'إدخال إيرادات التطبيق اليومية + التحقق OCR',
+        uberLbl: 'أوبر (AED)',
+        boltLbl: 'بولت (AED)',
+        yangoLbl: 'يانغو / زيد (AED)',
+        posLbl: 'نقاط البيع / شركات (AED)',
+        snapOcr: '🧾 تصوير شاشة التطبيق (OCR)',
+        submitBiz: '✓ حفظ الإيرادات',
+        ocrPassed: '✅ تم التحقق عبر OCR: تطابق التاريخ واسم الكابتن ورقم اللوحة.',
+        miscHeader: 'إيرادات / استخدامات متنوعة (طارئ، عائلة وأصدقاء)',
+        miscTypeLbl: 'نوع البند المتنوع',
+        miscTypes: ['رحلة طارئة', 'تحصيل مباشر', 'استخدام عائلي', 'استخدام أصدقاء', 'موظفون / أخرى'],
+        miscAmtLbl: 'القيمة / المبلغ (AED)',
+        miscNoteLbl: 'الشخص / المرجع / ملاحظات',
+        miscNotePh: 'مثال: عميل فندق مباشر أو مشوار عائلي',
+        addMiscBtn: '+ إضافة بند متنوع',
+        loggedMiscTitle: 'البنود المتنوعة المسجلة',
+        expHeader: 'مصروفات الوردية والمركبة (وقود، صيانة، غسيل)',
+        expCatLbl: 'فئة المصروف',
+        expCats: ['وقود (Fuel)', 'صيانة دورية', 'إصلاحات', 'غسيل المركبة', 'شحن كهربائي EV', 'سالك / رسوم', 'مواقف / إطارات'],
+        expAmtLbl: 'المبلغ (AED)',
+        expRefLbl: 'الإيصال / المحطة / الورشة',
+        expRefPh: 'مثال: محطة إينوك شارع الشيخ زايد',
+        snapExpPhoto: '📷 تصوير الإيصال / الحالة',
+        addExpBtn: '+ إضافة مصروف للوردية',
+        loggedExpTitle: 'المصروفات المسجلة في الوردية',
+        selfBasic: 'الأساسية',
+        selfEarnings: 'الأرباح',
+        selfKm: 'الكيلومترات',
+        selfLegal: 'الوثائق',
+        selfRequest: 'الطلبات',
+        vehBasic: 'معلومات المركبة',
+        vehComp: 'التراخيص',
+        vehReport: 'بلاغ',
+        supHeader: 'مكتب الدعم متعدد الأقسام (HR / تقني / عمليات)',
+        supDescPh: 'اشرح المشكلة هنا...',
+        supSubmit: 'إرسال الطلب',
+        aiHotspotHeader: '✨ توجيه الذكاء الاصطناعي للطلبات (30 دقيقة • 5 كم)',
+        backHome: '← العودة للرئيسية'
+      },
+      HI: {
+        dir: 'ltr',
+        bleConnected: 'टेल्टोनिका FMC003 BLE कनेक्टेड',
+        greeting: 'स्वागत है, कैप्टन तारिक अल-मंसूरी',
+        cab: 'कैब #DXB-L-4082 • लेक्सस ES 300h',
+        activeShiftTag: 'सक्रिय शिफ्ट • शिफ्ट-A (06:00 – 18:00)',
+        permitValid: 'RTA परमिट: मान्य • निर्धारित: 12 घंटे',
+        onDuty: 'ड्यूटी पर',
+        duty: 'ड्यूटी (DUTY)',
+        dutySub: 'शेड्यूल • शिफ्ट • बिज़नेस • खर्च',
+        self: 'स्वयं (Self)',
+        selfSub: 'KYC • कमाई • KM • अनुरोध',
+        vehicle: 'वाहन (Vehicle)',
+        vehicleSub: 'विवरण • अनुपालन • रिपोर्ट',
+        support: 'सहायता (Support)',
+        supportSub: 'HR • टेक • ऑप्स + AI हॉटस्पॉट',
+        signout: 'ऐप से साइन आउट करें',
+        notifTitle: 'सूचनाएं और अलर्ट',
+        unreadBadge: '2 अपठित',
+        notif1Title: '🔄 अगली शिफ्ट टेकओवर तैयार (खोलने के लिए टैप करें)',
+        notif1Desc: 'कैप्टन बिलाल ने दुबई मरीना वॉक पर हैंडओवर दर्ज किया (ओडो: 48,214 KM)। फ़ोटो + BLE सत्यापित करें।',
+        notif2Title: '⚠️ दैनिक अनुपालन अनुस्मारक (ड्राइवर + मैनेजर + ऑप्स)',
+        notif2Desc: 'RTA लिमोज़ीन कार्ड नवीनीकरण 14 दिनों में देय है। नवीनीकरण तक दैनिक अलर्ट सक्रिय हैं।',
+        tabSchedule: '📅 शेड्यूल',
+        tabShift: "🔄 शिफ्ट-'A'",
+        tabBusiness: '💰 बिज़नेस',
+        tabExpenses: '🧾 खर्च',
+        rosterHeader: 'रोस्टर और निर्धारित शिफ्ट घंटे',
+        startDate: 'प्रारंभ तिथि',
+        endDate: 'समाप्ति तिथि',
+        colDate: 'तिथि',
+        colShift: 'शिफ्ट',
+        colStartEnd: 'समय',
+        colAlloc: 'घंटे',
+        offDay: 'अवकाश',
+        exportPdf: '📄 PDF निर्यात करें',
+        reqOffDay: '🗓️ ऑफ-डे / छुट्टी का अनुरोध',
+        shiftHeader: 'लाइव शिफ्ट कार्रवाई',
+        startShift: '▶ शिफ्ट शुरू करें',
+        shiftTakeover: '🔄 शिफ्ट टेकओवर',
+        shiftHandover: '🤝 शिफ्ट हैंडओवर',
+        endShift: '⏹ शिफ्ट समाप्त करें',
+        captureOdo: '📷 नई ओडोमीटर फ़ोटो लें',
+        simGap: '⚠️ +2 KM अंतर जांचें',
+        activeShiftSummary: 'वर्तमान सक्रिय शिफ्ट: SHIFT-A — लॉगिन: 06:02 AM • प्रारंभ ओडो: 48,214 KM • लाइव ओडो: 48,342 KM (+128 KM)',
+        bizHeader: 'दैनिक ऐप बिज़नेस एंट्री + OCR सत्यापन',
+        uberLbl: 'उबर (AED)',
+        boltLbl: 'बोल्ट (AED)',
+        yangoLbl: 'यांगो / ज़ेड (AED)',
+        posLbl: 'PoS / कॉर्पोरेट (AED)',
+        snapOcr: '🧾 ऐप स्क्रीनशॉट लें (OCR)',
+        submitBiz: '✓ बिज़नेस सबमिट करें',
+        ocrPassed: '✅ OCR सत्यापन सफल: तिथि, कैप्टन नाम और कैब प्लेट का मिलान हुआ।',
+        miscHeader: 'विविध बिज़नेस / उपयोग (एड-हॉक, परिवार और मित्र)',
+        miscTypeLbl: 'विविध प्रकार',
+        miscTypes: ['एड-हॉक ट्रिप', 'डायरेक्ट चार्ज', 'परिवार उपयोग', 'मित्र उपयोग', 'स्टाफ / अन्य'],
+        miscAmtLbl: 'राशि / मूल्य (AED)',
+        miscNoteLbl: 'व्यक्ति / संदर्भ / टिप्पणी',
+        miscNotePh: 'जैसे: डायरेक्ट होटल गेस्ट या पारिवारिक यात्रा',
+        addMiscBtn: '+ विविध एंट्री जोड़ें',
+        loggedMiscTitle: 'दर्ज विविध एंट्रियां',
+        expHeader: 'शिफ्ट और कैब खर्च (ईंधन, सर्विसिंग, रखरखाव, धुलाई)',
+        expCatLbl: 'खर्च श्रेणी',
+        expCats: ['ईंधन (Fuel)', 'सर्विसिंग', 'रखरखाव', 'कार धुलाई', 'EV चार्जिंग', 'सालिक / टोल', 'पार्किंग / टायर'],
+        expAmtLbl: 'राशि (AED)',
+        expRefLbl: 'रसीद / स्टेशन / वर्कशॉप',
+        expRefPh: 'जैसे: ENOC शेख जायद रोड / कार वॉश',
+        snapExpPhoto: '📷 रसीद / स्थिति फ़ोटो लें',
+        addExpBtn: '+ ड्यूटी में खर्च जोड़ें',
+        loggedExpTitle: 'दर्ज ड्यूटी खर्च',
+        selfBasic: 'बेसिक',
+        selfEarnings: 'कमाई',
+        selfKm: 'KM',
+        selfLegal: 'दस्तावेज़',
+        selfRequest: 'अनुरोध',
+        vehBasic: 'वाहन जानकारी',
+        vehComp: 'अनुपालन',
+        vehReport: 'रिपोर्ट',
+        supHeader: 'मल्टी-डिपार्टमेंट सपोर्ट डेस्क (HR / टेक / ऑप्स)',
+        supDescPh: 'अपनी समस्या लिखें...',
+        supSubmit: 'टिकट सबमिट करें',
+        aiHotspotHeader: '✨ AI राइड-डिमांड मार्गदर्शन (अगले 30 मिनट • 5 KM)',
+        backHome: '← होम पर वापस जाएं'
+      },
+      BN: {
+        dir: 'ltr',
+        bleConnected: 'টেলটোনিকা FMC003 BLE সংযুক্ত',
+        greeting: 'স্বাগতম, ক্যাপ্টেন তারিক আল-মানসুরি',
+        cab: 'ক্যাব #DXB-L-4082 • লেক্সাস ES 300h',
+        activeShiftTag: 'সক্রিয় শিফট • শিফট-A (06:00 – 18:00)',
+        permitValid: 'RTA পারমিট: বৈধ • নির্ধারিত: ১২ ঘণ্টা',
+        onDuty: 'ডিউটিতে আছেন',
+        duty: 'ডিউটি (DUTY)',
+        dutySub: 'শিডিউল • শিফট • বিজনেস • খরচ',
+        self: 'নিজস্ব (Self)',
+        selfSub: 'KYC • আয় • KM • আবেদন',
+        vehicle: 'গাড়ি (Vehicle)',
+        vehicleSub: 'তথ্য • কমপ্লায়েন্স • রিপোর্ট',
+        support: 'সহায়তা (Support)',
+        supportSub: 'HR • টেক • অপস + AI হটস্পট',
+        signout: 'অ্যাপ থেকে সাইন আউট করুন',
+        notifTitle: 'নোটিফিকেশন ও অ্যালার্ট',
+        unreadBadge: '২টি অপঠিত',
+        notif1Title: '🔄 পরবর্তী শিফট টেকওভার প্রস্তুত (খুলতে ট্যাপ করুন)',
+        notif1Desc: 'ক্যাপ্টেন বিলাল দুবাই মেরিনা ওয়াকে হ্যান্ডওভার লগ করেছেন (ওডো: 48,214 KM)। ছবি ও BLE যাচাই করুন।',
+        notif2Title: '⚠️ দৈনিক কমপ্লায়েন্স রিমাইন্ডার (ড্রাইভার + ম্যানেজার + অপস)',
+        notif2Desc: 'RTA লিমুজিন কার্ড নবায়ন ১৪ দিনের মধ্যে বাকি। নবায়ন না হওয়া পর্যন্ত দৈনিক অ্যালার্ট চলবে।',
+        tabSchedule: '📅 শিডিউল',
+        tabShift: "🔄 শিফট-'A'",
+        tabBusiness: '💰 বিজনেস',
+        tabExpenses: '🧾 খরচসমূহ',
+        rosterHeader: 'রোস্টার ও নির্ধারিত শিফট ঘণ্টা',
+        startDate: 'শুরুর তারিখ',
+        endDate: 'শেষের তারিখ',
+        colDate: 'তারিখ',
+        colShift: 'শিফট',
+        colStartEnd: 'সময়',
+        colAlloc: 'ঘণ্টা',
+        offDay: 'ছুটি',
+        exportPdf: '📄 PDF এক্সপোর্ট',
+        reqOffDay: '🗓️ অফ-ডে / ছুটির আবেদন',
+        shiftHeader: 'লাইভ শিফট কার্যক্রম',
+        startShift: '▶ শিফট শুরু করুন',
+        shiftTakeover: '🔄 শিফট টেকওভার',
+        shiftHandover: '🤝 শিফট হ্যান্ডওভার',
+        endShift: '⏹ শিফট শেষ করুন',
+        captureOdo: '📷 নতুন ওডোমিটার ছবি তুলুন',
+        simGap: '⚠️ +2 KM পার্থক্য পরীক্ষা',
+        activeShiftSummary: 'বর্তমান সক্রিয় শিফট: SHIFT-A — লগইন: 06:02 AM • শুরুর ওডো: 48,214 KM • লাইভ ওডো: 48,342 KM (+128 KM)',
+        bizHeader: 'দৈনিক অ্যাপ বিজনেস এন্ট্রি + OCR যাচাইকরণ',
+        uberLbl: 'উবার (AED)',
+        boltLbl: 'বোল্ট (AED)',
+        yangoLbl: 'ইয়াঙ্গো / জেড (AED)',
+        posLbl: 'PoS / কর্পোরেট (AED)',
+        snapOcr: '🧾 অ্যাপ স্ক্রিনশট নিন (OCR)',
+        submitBiz: '✓ বিজনেস জমা দিন',
+        ocrPassed: '✅ OCR যাচাই সম্পন্ন: তারিখ, ক্যাপ্টেনের নাম ও ক্যাব প্লেট মিলেছে।',
+        miscHeader: 'বিবিধ বিজনেস / ব্যবহার (অ্যাড-হক, পরিবার ও বন্ধু)',
+        miscTypeLbl: 'বিবিধ ধরন',
+        miscTypes: ['অ্যাড-হক ট্রিপ', 'ডাইরেক্ট চার্জ', 'পরিবারের ব্যবহার', 'বন্ধুর ব্যবহার', 'স্টাফ / অন্যান্য'],
+        miscAmtLbl: 'পরিমাণ / মূল্য (AED)',
+        miscNoteLbl: 'ব্যক্তি / রেফারেন্স / মন্তব্য',
+        miscNotePh: 'যেমন: ডাইরেক্ট হোটেল গেস্ট বা পারিবারিক ভ্রমণ',
+        addMiscBtn: '+ বিবিধ এন্ট্রি যোগ করুন',
+        loggedMiscTitle: 'সংরক্ষিত বিবিধ এন্ট্রি',
+        expHeader: 'শিফট ও ক্যাব খরচ (জ্বালানি, সার্ভিসিং, রক্ষণাবেক্ষণ, ওয়াশ)',
+        expCatLbl: 'খরচের বিভাগ',
+        expCats: ['জ্বালানি (Fuel)', 'সার্ভিসিং', 'রক্ষণাবেক্ষণ', 'কার ওয়াশ', 'EV চার্জিং', 'সালিক / টোল', 'পার্কিং / টায়ার'],
+        expAmtLbl: 'পরিমাণ (AED)',
+        expRefLbl: 'রসিদ / স্টেশন / ওয়ার্কশপ',
+        expRefPh: 'যেমন: ENOC শেখ জায়েদ রোড / কার ওয়াশ',
+        snapExpPhoto: '📷 রসিদ / অবস্থার ছবি তুলুন',
+        addExpBtn: '+ ডিউটিতে খরচ যোগ করুন',
+        loggedExpTitle: 'সংরক্ষিত ডিউটি খরচ',
+        selfBasic: 'বেসিক',
+        selfEarnings: 'আয়',
+        selfKm: 'KM',
+        selfLegal: 'কাগজপত্র',
+        selfRequest: 'আবেদন',
+        vehBasic: 'গাড়ির তথ্য',
+        vehComp: 'কমপ্লায়েন্স',
+        vehReport: 'রিপোর্ট',
+        supHeader: 'মাল্টি-ডিপার্টমেন্ট সাপোর্ট ডেস্ক (HR / টেক / অপস)',
+        supDescPh: 'আপনার সমস্যা লিখুন...',
+        supSubmit: 'টিকেট জমা দিন',
+        aiHotspotHeader: '✨ AI রাইড-ডিমান্ড নির্দেশিকা (পরবর্তী ৩০ মিনিট • ৫ কিমি)',
+        backHome: '← হোমে ফিরে যান'
+      },
+      TL: {
+        dir: 'ltr',
+        bleConnected: 'Teltonika FMC003 BLE Connected',
+        greeting: 'Maligayang pagdating, Capt. Tariq Al-Mansoori',
+        cab: 'Cab #DXB-L-4082 • Lexus ES 300h',
+        activeShiftTag: 'Aktibong Shift • SHIFT-A (06:00 – 18:00)',
+        permitValid: 'RTA Permit: Valid • Nakalaan: 12h 00m',
+        onDuty: 'Naka-Duty',
+        duty: 'DUTY',
+        dutySub: 'Schedule • Shift • Business • Expenses',
+        self: 'Sarili (Self)',
+        selfSub: 'KYC • Kita • KM • Request',
+        vehicle: 'Sasakyan',
+        vehicleSub: 'Detalye • Compliance • Report',
+        support: 'Suporta',
+        supportSub: 'HR • Tech • Ops + AI Hotspots',
+        signout: 'Mag-sign Out sa App',
+        notifTitle: 'Mga Abiso at Alerto',
+        unreadBadge: '2 Hindi Nabasa',
+        notif1Title: '🔄 Handa na ang Shift Takeover (I-tap upang Buksan)',
+        notif1Desc: 'Nag-log ng Handover si Capt. Bilal sa Dubai Marina Walk (Odo: 48,214 KM). I-verify ang larawan + BLE.',
+        notif2Title: '⚠️ Araw-araw na Paalala sa Compliance (Driver + Manager + Ops)',
+        notif2Desc: 'Ang renewal ng RTA Limousine Card ay sa loob ng 14 na araw. Aktibo ang araw-araw na alerto.',
+        tabSchedule: '📅 Schedule',
+        tabShift: "🔄 SHIFT-'A'",
+        tabBusiness: '💰 Business',
+        tabExpenses: '🧾 Expenses',
+        rosterHeader: 'Roster at Nakalaang Oras ng Shift',
+        startDate: 'Petsa ng Simula',
+        endDate: 'Petsa ng Pagtatapos',
+        colDate: 'Petsa',
+        colShift: 'Shift',
+        colStartEnd: 'Oras',
+        colAlloc: 'Oras',
+        offDay: 'Off-Day',
+        exportPdf: '📄 I-export ang PDF',
+        reqOffDay: '🗓️ Humiling ng Off-Day / Holiday',
+        shiftHeader: 'Mga Aksyon sa Live Shift',
+        startShift: '▶ Simulan ang Shift',
+        shiftTakeover: '🔄 Shift Takeover',
+        shiftHandover: '🤝 Shift Handover',
+        endShift: '⏹ Tapusin ang Shift',
+        captureOdo: '📷 Kumuha ng Bagong Odo Photo',
+        simGap: '⚠️ I-simulate ang +2 KM Gap',
+        activeShiftSummary: 'Kasalukuyang Aktibong Shift: SHIFT-A — Login: 06:02 AM • Start Odo: 48,214 KM • Live Odo: 48,342 KM (+128 KM)',
+        bizHeader: 'Araw-araw na App Business Entry + OCR Verification',
+        uberLbl: 'Uber (AED)',
+        boltLbl: 'Bolt (AED)',
+        yangoLbl: 'Yango / Zed (AED)',
+        posLbl: 'PoS / Corporate (AED)',
+        snapOcr: '🧾 Kunan ang App Screenshot (OCR)',
+        submitBiz: '✓ I-submit ang Business',
+        ocrPassed: '✅ Pasado ang OCR Cross-Check: Tugma ang Petsa, Pangalan ng Captain at Plate.',
+        miscHeader: 'Miscellaneous Business / Paggamit (Ad Hoc, Pamilya at Kaibigan)',
+        miscTypeLbl: 'Uri ng Miscellaneous',
+        miscTypes: ['Ad Hoc Trip', 'Direct Charge', 'Gamit ng Pamilya', 'Gamit ng Kaibigan', 'Staff / Iba pa'],
+        miscAmtLbl: 'Halaga (AED)',
+        miscNoteLbl: 'Tao / Sanggunian / Puna',
+        miscNotePh: 'hal., Direct hotel guest o lakad ng pamilya',
+        addMiscBtn: '+ Magdagdag ng Miscellaneous',
+        loggedMiscTitle: 'Naka-log na Miscellaneous Entries',
+        expHeader: 'Mga Gastos sa Shift at Cab (Fuel, Servicing, Maintenance, Wash)',
+        expCatLbl: 'Kategorya ng Gastos',
+        expCats: ['Fuel', 'Servicing', 'Maintenance', 'Car Washing', 'EV Charging', 'Salik / Toll', 'Parking / Tyre'],
+        expAmtLbl: 'Halaga (AED)',
+        expRefLbl: 'Resibo / Istasyon / Workshop',
+        expRefPh: 'hal., ENOC Sheikh Zayed Rd / Car Wash',
+        snapExpPhoto: '📷 Kunan ang Resibo / Larawan',
+        addExpBtn: '+ Idagdag ang Gastos sa Duty',
+        loggedExpTitle: 'Naka-log na Duty Expenses',
+        selfBasic: 'Basic',
+        selfEarnings: 'Kita',
+        selfKm: 'KM',
+        selfLegal: 'Legal',
+        selfRequest: 'Request',
+        vehBasic: 'Basic Info',
+        vehComp: 'Compliances',
+        vehReport: 'Report',
+        supHeader: 'Multi-Department Support Desk (HR / Tech / Ops)',
+        supDescPh: 'Ilarawan ang iyong isyu...',
+        supSubmit: 'I-submit ang Ticket',
+        aiHotspotHeader: '✨ AI Ride-Demand Guidance (Susunod na 30 Min • 5 KM)',
+        backHome: '← Bumalik sa Home'
+      }
     };
 
     const rtaVehicleCatalog = {
@@ -1143,18 +1687,18 @@
     }
 
     /* ==========================================================================
-       1. CAPTAIN (DRIVER) — PHASE 1 BASIC CORE (RECOMMENDED: 6"-7" MOBILE)
+       1. CAPTAIN (DRIVER) — PHASE 1 BASIC CORE (6"-7" MOBILE)
        ========================================================================== */
     function renderCaptainHeader() {
       const t = translations[state.lang] || translations.EN;
       return `
         <div class="app-header">
           <button class="icon-btn" onclick="state.captainScreen='home'; renderApp();" title="Home">🏠</button>
-          <div style="text-align:center;">
-            <div style="font-size:13px; font-weight:800; color:var(--text-primary);">${t.cab}</div>
-            <div style="font-size:10.5px; color:var(--green-primary); font-weight:700;">● Teltonika FMC003 BLE Connected</div>
+          <div style="text-align:center; min-width:0; flex:1;">
+            <div style="font-size:12.5px; font-weight:800; color:var(--text-primary);">${t.cab}</div>
+            <div style="font-size:10.5px; color:var(--green-primary); font-weight:700;">● ${t.bleConnected}</div>
           </div>
-          <div style="display:flex; align-items:center; gap:6px;">
+          <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
             <button class="icon-btn" onclick="state.captainScreen='home'; showToast('2 Active Alerts: Shift Takeover & RTA Permit Check');" title="Notifications">
               <span style="color:#D9820B;">🔔</span><span class="notif-dot">2</span>
             </button>
@@ -1173,13 +1717,13 @@
 
       if (state.captainScreen === 'home') {
         body = `
-          <div class="card card-gold" style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="card card-gold" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <div>
-              <div class="section-label">Active Shift • SHIFT-A (06:00 – 18:00)</div>
+              <div class="section-label">${t.activeShiftTag}</div>
               <div style="font-size:14.5px; font-weight:800;">${t.greeting}</div>
-              <div style="font-size:11.5px; color:var(--text-secondary); margin-top:2px;">RTA Permit: Valid • Allocated: 12h 00m</div>
+              <div style="font-size:11.5px; color:var(--text-secondary); margin-top:2px;">${t.permitValid}</div>
             </div>
-            <span class="badge badge-core">On Duty</span>
+            <span class="badge badge-core">${t.onDuty}</span>
           </div>
 
           <!-- 4 Clean Primary Home Buttons -->
@@ -1187,22 +1731,22 @@
             <div class="captain-tile" onclick="state.captainScreen='duty'; renderApp();">
               <div class="captain-tile-icon">📋</div>
               <div style="font-size:14px; font-weight:800;">${t.duty}</div>
-              <div style="font-size:11px; color:var(--text-secondary);">Schedule • Shift • Business</div>
+              <div style="font-size:10.5px; color:var(--text-secondary);">${t.dutySub}</div>
             </div>
             <div class="captain-tile" onclick="state.captainScreen='self'; renderApp();">
               <div class="captain-tile-icon">🪪</div>
               <div style="font-size:14px; font-weight:800;">${t.self}</div>
-              <div style="font-size:11px; color:var(--text-secondary);">KYC • Earnings • KM • Request</div>
+              <div style="font-size:10.5px; color:var(--text-secondary);">${t.selfSub}</div>
             </div>
             <div class="captain-tile" onclick="state.captainScreen='vehicle'; renderApp();">
               <div class="captain-tile-icon">🚘</div>
               <div style="font-size:14px; font-weight:800;">${t.vehicle}</div>
-              <div style="font-size:11px; color:var(--text-secondary);">Specs • Compliances • Report</div>
+              <div style="font-size:10.5px; color:var(--text-secondary);">${t.vehicleSub}</div>
             </div>
             <div class="captain-tile" onclick="state.captainScreen='support'; renderApp();">
               <div class="captain-tile-icon">🎧</div>
               <div style="font-size:14px; font-weight:800;">${t.support}</div>
-              <div style="font-size:11px; color:var(--text-secondary);">HR • Tech • Ops + AI Hotspots</div>
+              <div style="font-size:10.5px; color:var(--text-secondary);">${t.supportSub}</div>
             </div>
           </div>
 
@@ -1212,18 +1756,18 @@
           <div class="card">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
               <div style="font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:6px;">
-                <span style="color:#D9820B; font-size:15px;">🔔</span> Notifications & Action Alerts
+                <span style="color:#D9820B; font-size:15px;">🔔</span> ${t.notifTitle}
               </div>
-              <span class="badge badge-phase2">2 Unread</span>
+              <span class="badge badge-phase2">${t.unreadBadge}</span>
             </div>
             <div class="notif-scroll">
               <div class="notif-item" onclick="state.captainScreen='duty'; state.dutyTab='shift'; state.shiftState='takeover'; renderApp();">
-                <strong>🔄 Incoming Shift Takeover Ready (Tap to Open)</strong><br/>
-                <span style="color:var(--text-secondary);">Outgoing Capt. Bilal logged Handover at Dubai Marina Walk (Odo: 48,214 KM). Verify photo + BLE proximity.</span>
+                <strong>${t.notif1Title}</strong><br/>
+                <span style="color:var(--text-secondary);">${t.notif1Desc}</span>
               </div>
               <div class="notif-item urgent" onclick="state.captainScreen='vehicle'; state.vehicleTab='compliance'; renderApp();">
-                <strong>⚠️ Daily Compliance Reminder (Driver + Manager + Ops)</strong><br/>
-                <span style="color:var(--text-secondary);">RTA Limousine Card renewal due in 14 days. Daily alerts active until renewed.</span>
+                <strong>${t.notif2Title}</strong><br/>
+                <span style="color:var(--text-secondary);">${t.notif2Desc}</span>
               </div>
             </div>
           </div>
@@ -1247,45 +1791,87 @@
       return renderCaptainHeader() + `<div class="app-body">${body}</div>`;
     }
 
+    function addMiscEntry() {
+      const typeEl = document.getElementById('misc-type-select');
+      const amtEl = document.getElementById('misc-amt-input');
+      const noteEl = document.getElementById('misc-note-input');
+      if (!typeEl || !amtEl) return;
+      const amt = Number(amtEl.value || 0);
+      if (amt <= 0) {
+        showToast('Please enter a valid AED amount for Miscellaneous');
+        return;
+      }
+      state.miscEntries.unshift({
+        type: typeEl.value,
+        note: (noteEl && noteEl.value.trim()) ? noteEl.value.trim() : '—',
+        amt: amt
+      });
+      renderApp();
+      showToast(`Added Miscellaneous: ${typeEl.value} (AED ${amt})`);
+    }
+
+    function addExpenseEntry() {
+      const catEl = document.getElementById('exp-cat-select');
+      const amtEl = document.getElementById('exp-amt-input');
+      const refEl = document.getElementById('exp-ref-input');
+      if (!catEl || !amtEl) return;
+      const amt = Number(amtEl.value || 0);
+      if (amt <= 0) {
+        showToast('Please enter a valid AED expense amount');
+        return;
+      }
+      state.expenseEntries.unshift({
+        cat: catEl.value,
+        station: (refEl && refEl.value.trim()) ? refEl.value.trim() : '—',
+        amt: amt,
+        photo: state.expensePhotoAttached
+      });
+      state.expensePhotoAttached = false;
+      renderApp();
+      showToast(`Logged DUTY Expense: ${catEl.value} (AED ${amt})`);
+    }
+
     function renderCaptainDuty() {
+      const t = translations[state.lang] || translations.EN;
       let sub = '';
+
       if (state.dutyTab === 'schedule') {
         sub = `
           <div class="card">
-            <div class="section-label">Roster & Allocated Shift Hours</div>
+            <div class="section-label">${t.rosterHeader}</div>
             <div class="grid-2" style="gap:8px; margin-bottom:10px;">
-              <div><label class="input-label">Start Date</label><input class="input-field" type="date" value="2026-12-01" /></div>
-              <div><label class="input-label">End Date</label><input class="input-field" type="date" value="2026-12-07" /></div>
+              <div><label class="input-label">${t.startDate}</label><input class="input-field" type="date" value="2026-12-01" /></div>
+              <div><label class="input-label">${t.endDate}</label><input class="input-field" type="date" value="2026-12-07" /></div>
             </div>
             <table class="data-table">
-              <thead><tr><th>Date</th><th>Shift</th><th>Start–End</th><th>Alloc.</th></tr></thead>
+              <thead><tr><th>${t.colDate}</th><th>${t.colShift}</th><th>${t.colStartEnd}</th><th>${t.colAlloc}</th></tr></thead>
               <tbody>
                 <tr><td>03 Dec</td><td><strong>SHIFT-A</strong></td><td>06:00–18:00</td><td>12h</td></tr>
                 <tr><td>04 Dec</td><td><strong>SHIFT-A</strong></td><td>06:00–18:00</td><td>12h</td></tr>
-                <tr><td>05 Dec</td><td><span class="badge badge-core">Off-Day</span></td><td>—</td><td>0h</td></tr>
+                <tr><td>05 Dec</td><td><span class="badge badge-core">${t.offDay}</span></td><td>—</td><td>0h</td></tr>
               </tbody>
             </table>
             <div style="margin-top:10px; display:flex; gap:8px;">
-              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="showToast('Schedule exported to PDF!')">📄 Export PDF</button>
-              <button class="btn btn-gold btn-sm" style="flex:1;" onclick="showToast('Combined Non-Working Day / Holiday request routed to HR/Manager!')">🗓️ Request Off-Day / Holiday</button>
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="showToast('Schedule exported to PDF!')">${t.exportPdf}</button>
+              <button class="btn btn-gold btn-sm" style="flex:1;" onclick="showToast('Combined Non-Working Day / Holiday request routed to HR/Manager!')">${t.reqOffDay}</button>
             </div>
           </div>
         `;
       } else if (state.dutyTab === 'shift') {
         sub = `
           <div class="card">
-            <div class="section-label">Dynamic Shift Actions (Color-Coded by Cashflow Direction)</div>
+            <div class="section-label">${t.shiftHeader}</div>
             <div class="grid-2" style="gap:8px; margin-bottom:12px;">
-              <button class="btn btn-green btn-sm" onclick="state.shiftState='active'; renderApp();">▶ Start Shift (Inflow)</button>
-              <button class="btn btn-green btn-sm" onclick="state.shiftState='takeover'; renderApp();">🔄 Shift Takeover</button>
-              <button class="btn btn-amber btn-sm" onclick="state.shiftState='handover'; renderApp();">🤝 Shift Handover</button>
-              <button class="btn btn-amber btn-sm" onclick="showToast('End Shift logged with GPS & Timestamp!')">⏹ End Shift</button>
+              <button class="btn btn-green btn-sm" onclick="state.shiftState='active'; renderApp();">${t.startShift}</button>
+              <button class="btn btn-green btn-sm" onclick="state.shiftState='takeover'; renderApp();">${t.shiftTakeover}</button>
+              <button class="btn btn-amber btn-sm" onclick="state.shiftState='handover'; renderApp();">${t.shiftHandover}</button>
+              <button class="btn btn-amber btn-sm" onclick="showToast('End Shift logged with GPS & Timestamp!')">${t.endShift}</button>
             </div>
 
             ${state.shiftState === 'takeover' ? `
               <div class="card card-green" style="margin-bottom:10px;">
-                <div style="font-size:12.5px; font-weight:800; color:var(--green-dark);">📍 Handover Pin: Dubai Marina Walk (25.0772° N, 55.1332° E)</div>
-                <div style="font-size:11px; color:var(--text-secondary); margin-top:2px;">Outgoing Captain: Bilal Ahmed • Teltonika FMC003 BLE Proximity: <strong>Verified (1.2m)</strong></div>
+                <div style="font-size:12px; font-weight:800; color:var(--green-dark);">📍 Dubai Marina Walk (25.0772° N, 55.1332° E)</div>
+                <div style="font-size:11px; color:var(--text-secondary); margin-top:2px;">Capt. Bilal Ahmed • Teltonika FMC003 BLE Proximity: <strong>Verified (1.2m)</strong></div>
               </div>
               <table class="data-table" style="margin-bottom:10px;">
                 <thead><tr><th>Odometer</th><th>Fuel</th><th>Battery (HV)</th><th>Date & Time</th></tr></thead>
@@ -1294,61 +1880,143 @@
                 </tbody>
               </table>
               <div class="grid-2" style="gap:8px; margin-bottom:8px;">
-                <button class="btn btn-gold btn-sm" onclick="showToast('Live Camera Photo Captured with Date, Time & GPS Watermark (Gallery Blocked)')">📷 Capture Fresh Odo Photo</button>
-                <button class="btn btn-red btn-sm" onclick="state.discrepancyEscalated=true; renderApp(); showToast('⚠️ +2 KM Variance (48,216 vs 48,214 KM) Auto-Escalated to Fleet Manager!')">⚠️ Simulate +2 KM Gap</button>
+                <button class="btn btn-gold btn-sm" onclick="showToast('Live Camera Photo Captured with Date, Time & GPS Watermark')">${t.captureOdo}</button>
+                <button class="btn btn-red btn-sm" onclick="state.discrepancyEscalated=true; renderApp(); showToast('⚠️ +2 KM Variance Auto-Escalated to Fleet Manager!')">${t.simGap}</button>
               </div>
               ${state.discrepancyEscalated ? `
                 <div class="card card-red" style="font-size:11.5px;">
                   <strong>🚨 2 KM Discrepancy Escalated to Fleet Manager:</strong><br/>
-                  Handover Odo: 48,214 KM vs. Takeover Odo: 48,216 KM. Manager approval required before closing audit flag.
+                  Handover Odo: 48,214 KM vs. Takeover Odo: 48,216 KM. Manager approval required.
                 </div>
               ` : ''}
             ` : `
-              <div class="card card-alabaster" style="font-size:12px;">
-                <strong>Current Active Shift: SHIFT-A</strong><br/>
-                Login Time: 06:02 AM • Start Odo: 48,214 KM • Live FMC003 Odo: 48,342 KM (+128 KM driven).
+              <div class="card" style="font-size:12px; background:var(--bg-alabaster);">
+                ${t.activeShiftSummary}
               </div>
             `}
           </div>
         `;
-      } else {
+      } else if (state.dutyTab === 'expenses') {
+        const expRows = state.expenseEntries.map(e => `
+          <div class="entry-row">
+            <div>
+              <strong>${e.cat}</strong> ${e.photo ? '📷' : ''}<br/>
+              <span style="color:var(--text-secondary); font-size:10.5px;">${e.station}</span>
+            </div>
+            <strong style="color:var(--amber-primary);">AED ${e.amt}</strong>
+          </div>
+        `).join('');
+
         sub = `
           <div class="card">
-            <div class="section-label">Daily App Business Entry + OCR Verification</div>
+            <div class="section-label">${t.expHeader}</div>
             <div class="grid-2" style="gap:8px;">
-              <div><label class="input-label">Uber (AED)</label><input class="input-field" type="number" value="420" /></div>
-              <div><label class="input-label">Bolt (AED)</label><input class="input-field" type="number" value="285" /></div>
-              <div><label class="input-label">Yango / Zed (AED)</label><input class="input-field" type="number" value="190" /></div>
-              <div><label class="input-label">PoS / Corporate (AED)</label><input class="input-field" type="number" value="150" /></div>
+              <div>
+                <label class="input-label">${t.expCatLbl}</label>
+                <select class="select-field" id="exp-cat-select">
+                  ${t.expCats.map(c => `<option value="${c}">${c}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="input-label">${t.expAmtLbl}</label>
+                <input class="input-field" id="exp-amt-input" type="number" placeholder="0" min="0" />
+              </div>
+            </div>
+            <div style="margin-top:8px;">
+              <label class="input-label">${t.expRefLbl}</label>
+              <input class="input-field" id="exp-ref-input" type="text" placeholder="${t.expRefPh}" />
             </div>
             <div style="margin-top:10px; display:flex; gap:8px;">
-              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="state.ocrVerified=true; renderApp(); showToast('OCR Verified: Date (03 Dec), Captain (Tariq), Plate (DXB-L-4082) Matched!')">
-                🧾 Snap App Screenshot (OCR)
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="state.expensePhotoAttached=true; showToast('Live Watermarked Receipt/Condition Photo Attached!');">
+                ${t.snapExpPhoto}
               </button>
-              <button class="btn btn-green btn-sm" style="flex:1;" onclick="showToast('Daily Business Total (AED 1,045) Submitted!')">
-                ✓ Submit Business
+              <button class="btn btn-amber btn-sm" style="flex:1;" onclick="addExpenseEntry()">
+                ${t.addExpBtn}
+              </button>
+            </div>
+            <div class="misc-section">
+              <div class="section-label">${t.loggedExpTitle}</div>
+              ${expRows}
+            </div>
+          </div>
+        `;
+      } else {
+        // BUSINESS TAB (includes Miscellaneous Business / Usage section)
+        const miscRows = state.miscEntries.map(m => `
+          <div class="entry-row">
+            <div>
+              <strong>${m.type}</strong><br/>
+              <span style="color:var(--text-secondary); font-size:10.5px;">${m.note}</span>
+            </div>
+            <strong style="color:var(--green-primary);">AED ${m.amt}</strong>
+          </div>
+        `).join('');
+
+        sub = `
+          <div class="card">
+            <div class="section-label">${t.bizHeader}</div>
+            <div class="grid-2" style="gap:8px;">
+              <div><label class="input-label">${t.uberLbl}</label><input class="input-field" type="number" value="${state.bizUber}" onchange="state.bizUber=this.value" /></div>
+              <div><label class="input-label">${t.boltLbl}</label><input class="input-field" type="number" value="${state.bizBolt}" onchange="state.bizBolt=this.value" /></div>
+              <div><label class="input-label">${t.yangoLbl}</label><input class="input-field" type="number" value="${state.bizYango}" onchange="state.bizYango=this.value" /></div>
+              <div><label class="input-label">${t.posLbl}</label><input class="input-field" type="number" value="${state.bizPos}" onchange="state.bizPos=this.value" /></div>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="state.ocrVerified=true; renderApp(); showToast('OCR Verified: Date, Captain & Plate Matched!')">
+                ${t.snapOcr}
+              </button>
+              <button class="btn btn-green btn-sm" style="flex:1;" onclick="showToast('Daily App Business Submitted!')">
+                ${t.submitBiz}
               </button>
             </div>
             ${state.ocrVerified ? `
               <div class="card card-green" style="margin-top:8px; font-size:11.5px;">
-                <strong>✅ OCR Cross-Check Passed:</strong> Date, Captain Name & Cab Plate verified against screenshot.
+                ${t.ocrPassed}
               </div>
             ` : ''}
+
+            <!-- MISCELLANEOUS SUB-SECTION INSIDE BUSINESS -->
+            <div class="misc-section">
+              <div class="section-label">${t.miscHeader}</div>
+              <div class="grid-2" style="gap:8px;">
+                <div>
+                  <label class="input-label">${t.miscTypeLbl}</label>
+                  <select class="select-field" id="misc-type-select">
+                    ${t.miscTypes.map(mt => `<option value="${mt}">${mt}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="input-label">${t.miscAmtLbl}</label>
+                  <input class="input-field" id="misc-amt-input" type="number" placeholder="0" min="0" />
+                </div>
+              </div>
+              <div style="margin-top:8px;">
+                <label class="input-label">${t.miscNoteLbl}</label>
+                <input class="input-field" id="misc-note-input" type="text" placeholder="${t.miscNotePh}" />
+              </div>
+              <button class="btn btn-gold btn-sm" style="width:100%; margin-top:8px;" onclick="addMiscEntry()">
+                ${t.addMiscBtn}
+              </button>
+              <div class="section-label" style="margin-top:10px;">${t.loggedMiscTitle}</div>
+              ${miscRows}
+            </div>
           </div>
         `;
       }
 
       return `
         <div class="pill-tabs">
-          <button class="pill-tab ${state.dutyTab==='schedule'?'active':''}" onclick="state.dutyTab='schedule'; renderApp();">📅 Schedule</button>
-          <button class="pill-tab ${state.dutyTab==='shift'?'active':''}" onclick="state.dutyTab='shift'; renderApp();">🔄 SHIFT-'A'</button>
-          <button class="pill-tab ${state.dutyTab==='business'?'active':''}" onclick="state.dutyTab='business'; renderApp();">💰 Business</button>
+          <button class="pill-tab ${state.dutyTab==='schedule'?'active':''}" onclick="state.dutyTab='schedule'; renderApp();">${t.tabSchedule}</button>
+          <button class="pill-tab ${state.dutyTab==='shift'?'active':''}" onclick="state.dutyTab='shift'; renderApp();">${t.tabShift}</button>
+          <button class="pill-tab ${state.dutyTab==='business'?'active':''}" onclick="state.dutyTab='business'; renderApp();">${t.tabBusiness}</button>
+          <button class="pill-tab ${state.dutyTab==='expenses'?'active':''}" onclick="state.dutyTab='expenses'; renderApp();">${t.tabExpenses}</button>
         </div>
         ${sub}
       `;
     }
 
     function renderCaptainSelf() {
+      const t = translations[state.lang] || translations.EN;
       let sub = '';
       if (state.selfTab === 'basic') {
         sub = `
@@ -1424,18 +2092,19 @@
       }
 
       return `
-        <div class="pill-tabs">
-          <button class="pill-tab ${state.selfTab==='basic'?'active':''}" onclick="state.selfTab='basic'; renderApp();">Basic</button>
-          <button class="pill-tab ${state.selfTab==='earnings'?'active':''}" onclick="state.selfTab='earnings'; renderApp();">Earnings</button>
-          <button class="pill-tab ${state.selfTab==='km'?'active':''}" onclick="state.selfTab='km'; renderApp();">KM</button>
-          <button class="pill-tab ${state.selfTab==='legal'?'active':''}" onclick="state.selfTab='legal'; renderApp();">Legal</button>
-          <button class="pill-tab ${state.selfTab==='request'?'active':''}" onclick="state.selfTab='request'; renderApp();">Request</button>
+        <div class="pill-tabs pill-tabs-5">
+          <button class="pill-tab ${state.selfTab==='basic'?'active':''}" onclick="state.selfTab='basic'; renderApp();">${t.selfBasic}</button>
+          <button class="pill-tab ${state.selfTab==='earnings'?'active':''}" onclick="state.selfTab='earnings'; renderApp();">${t.selfEarnings}</button>
+          <button class="pill-tab ${state.selfTab==='km'?'active':''}" onclick="state.selfTab='km'; renderApp();">${t.selfKm}</button>
+          <button class="pill-tab ${state.selfTab==='legal'?'active':''}" onclick="state.selfTab='legal'; renderApp();">${t.selfLegal}</button>
+          <button class="pill-tab ${state.selfTab==='request'?'active':''}" onclick="state.selfTab='request'; renderApp();">${t.selfRequest}</button>
         </div>
         ${sub}
       `;
     }
 
     function renderCaptainVehicle() {
+      const t = translations[state.lang] || translations.EN;
       let sub = '';
       if (state.vehicleTab === 'basic') {
         sub = `
@@ -1481,30 +2150,31 @@
       }
 
       return `
-        <div class="pill-tabs">
-          <button class="pill-tab ${state.vehicleTab==='basic'?'active':''}" onclick="state.vehicleTab='basic'; renderApp();">Basic Info</button>
-          <button class="pill-tab ${state.vehicleTab==='compliance'?'active':''}" onclick="state.vehicleTab='compliance'; renderApp();">Compliances</button>
-          <button class="pill-tab ${state.vehicleTab==='report'?'active':''}" onclick="state.vehicleTab='report'; renderApp();">Report</button>
+        <div class="pill-tabs pill-tabs-3">
+          <button class="pill-tab ${state.vehicleTab==='basic'?'active':''}" onclick="state.vehicleTab='basic'; renderApp();">${t.vehBasic}</button>
+          <button class="pill-tab ${state.vehicleTab==='compliance'?'active':''}" onclick="state.vehicleTab='compliance'; renderApp();">${t.vehComp}</button>
+          <button class="pill-tab ${state.vehicleTab==='report'?'active':''}" onclick="state.vehicleTab='report'; renderApp();">${t.vehReport}</button>
         </div>
         ${sub}
       `;
     }
 
     function renderCaptainSupport() {
+      const t = translations[state.lang] || translations.EN;
       return `
         <div class="card">
-          <div class="section-label">Multi-Department Support Desk (HR / Tech / Ops)</div>
+          <div class="section-label">${t.supHeader}</div>
           <select class="select-field">
             <option>Operations — Earnings / Roster Discrepancy</option>
             <option>Technical — OBD / BLE / App Sync Issue</option>
             <option>HR — Visa / Permit / Leave Query</option>
           </select>
-          <textarea class="input-field" rows="2" placeholder="Describe your issue..."></textarea>
-          <button class="btn btn-gold btn-sm" style="width:100%; margin-top:8px;" onclick="showToast('Support ticket routed to assigned department!')">Submit Ticket</button>
+          <textarea class="input-field" rows="2" placeholder="${t.supDescPh}"></textarea>
+          <button class="btn btn-gold btn-sm" style="width:100%; margin-top:8px;" onclick="showToast('Support ticket routed to assigned department!')">${t.supSubmit}</button>
         </div>
 
         <div class="card card-green">
-          <div class="section-label">✨ AI Ride-Demand Guidance (Next 30 Mins • 5 KM Radius)</div>
+          <div class="section-label">${t.aiHotspotHeader}</div>
           <div style="font-size:12px; color:var(--text-primary); line-height:1.5;">
             Based on historical fleet trip patterns around your current GPS location:<br/>
             • <strong>DIFC Gate Village (2.1 km):</strong> High corporate pickup probability (10:15–11:00 AM)<br/>
@@ -1515,6 +2185,7 @@
     }
 
     function renderCaptainSettings() {
+      const t = translations[state.lang] || translations.EN;
       return `
         <div class="card">
           <div class="section-label">App Preferences & Security</div>
@@ -1524,13 +2195,13 @@
             👆 <strong>Biometric Fast Login:</strong> Enabled<br/>
             📡 <strong>Offline Shift Queue:</strong> 0 Pending Events (Synced)
           </div>
-          <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="state.captainScreen='home'; renderApp();">← Back to Home</button>
+          <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="state.captainScreen='home'; renderApp();">${t.backHome}</button>
         </div>
       `;
     }
 
     /* ==========================================================================
-       2. FLEET MANAGER — PHASE 1 BASIC CORE (RECOMMENDED: 10" TABLET / WEB)
+       2. FLEET MANAGER — PHASE 1 BASIC CORE (10" TABLET / WEB)
        ========================================================================== */
     function renderManagerView() {
       return `
@@ -1600,7 +2271,7 @@
     }
 
     /* ==========================================================================
-       4. BUSINESS OPERATIONS — PHASE 1 BASIC CORE (RECOMMENDED: 14" LAPTOP)
+       4. BUSINESS OPERATIONS — PHASE 1 BASIC CORE (14" LAPTOP)
        ========================================================================== */
     function renderOpsView() {
       const models = rtaVehicleCatalog[state.selectedRtaCategory] || [];

@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FleetGuard Dubai — Modular Multi-Role Figma Prototype</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS: ULTRA-LIGHT MoHRE-INSPIRED UAE FEDERAL PALETTE
+       ========================================================================== */
+    :root {
+      --bg-canvas: #F3F1EC;
+      --bg-alabaster: #FAFAF8;
+      --bg-surface: #FFFFFF;
+      --bg-gold-soft: #FBF7EE;
+      --bg-green-soft: #EEF8F3;
+      --bg-red-soft: #FDF2F2;
+      --bg-amber-soft: #FFF8EB;
+      --bg-blue-soft: #F0F5FC;
+
+      --gold-primary: #A88030;
+      --gold-dark: #85631E;
+      --gold-border: #DFCFA9;
+
+      --green-primary: #1A7550;
+      --green-dark: #13573B;
+      --green-border: #B7DEC9;
+
+      --red-primary: #B93030;
+      --red-border: #EBC1C1;
+
+      --amber-primary: #B4690E;
+      --amber-border: #F2D399;
+
+      --blue-primary: #1D5FA7;
+      --blue-border: #BFD6F2;
+
+      --text-primary: #262421;
+      --text-secondary: #5C5852;
+      --text-muted: #8A847B;
+
+      --border-hairline: #E6E2DA;
+      --shadow-sm: 0 2px 8px rgba(38, 36, 33, 0.05);
+      --shadow-md: 0 10px 28px rgba(38, 36, 33, 0.09);
+      --shadow-device: 0 24px 60px rgba(38, 36, 33, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       FIGMA STUDIO TOP TOOLBAR (PRESENTER CONTROLS & VIEWPORT SWITCHER)
+       ========================================================================== */
+    .figma-topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .emblem-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 6px rgba(168, 128, 48, 0.28);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .device-switcher {
+      display: flex;
+      align-items: center;
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .device-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .device-btn:hover {
+      color: var(--text-primary);
+      background: rgba(168, 128, 48, 0.08);
+    }
+
+    .device-btn.active {
+      background: var(--bg-surface);
+      color: var(--gold-dark);
+      box-shadow: 0 1px 4px rgba(38, 36, 33, 0.1);
+      border: 1px solid var(--gold-border);
+    }
+
+    .presenter-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+
+    /* ==========================================================================
+       ROLE & MODULAR PHASE SWITCHER RIBBON
+       ========================================================================== */
+    .role-ribbon {
+      background: var(--bg-alabaster);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .role-tab {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 158px;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .role-tab:hover {
+      border-color: var(--gold-primary);
+      transform: translateY(-1px);
+    }
+
+    .role-tab.active {
+      background: var(--bg-gold-soft);
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 3px 10px rgba(168, 128, 48, 0.12);
+    }
+
+    .role-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .role-tab-badges {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      letter-spacing: 0.2px;
+    }
+
+    .badge-core {
+      background: var(--bg-green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+    }
+
+    .badge-phase2 {
+      background: var(--bg-amber-soft);
+      color: var(--amber-primary);
+      border: 1px solid var(--amber-border);
+    }
+
+    .badge-phase3 {
+      background: var(--bg-blue-soft);
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-border);
+    }
+
+    .badge-device {
+      background: #EFECE6;
+      color: var(--text-secondary);
+      border: 1px solid #DDD7CC;
+    }
+
+    /* ==========================================================================
+       STAGE & DEVICE FRAME ARCHITECTURE (6" MOBILE / 10" TABLET / 14" LAPTOP)
+       ========================================================================== */
+    .canvas-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+      background-image: radial-gradient(#D9D4CA 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .stage-status-bar {
+      width: 100%;
+      max-width: 1366px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .device-shell {
+      background: var(--bg-surface);
+      border: 10px solid #262421;
+      box-shadow: var(--shadow-device);
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s ease, border-radius 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      max-width: 100%;
+    }
+
+    /* 6"-7" Mobile Frame (390 x 844) */
+    .device-shell.mode-mobile {
+      width: 396px;
+      min-height: 780px;
+      border-radius: 38px;
+      border-width: 12px;
+    }
+
+    /* 10" Tablet Frame (820 x 1060) */
+    .device-shell.mode-tablet {
+      width: 820px;
+      min-height: 760px;
+      border-radius: 26px;
+      border-width: 11px;
+    }
+
+    /* 14" Laptop / Desktop Frame (1320 x 800) */
+    .device-shell.mode-desktop {
+      width: 1320px;
+      min-height: 740px;
+      border-radius: 16px;
+      border-width: 8px;
+    }
+
+    .device-notch {
+      background: #262421;
+      color: #EAE6DF;
+      font-size: 11px;
+      padding: 4px 18px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .device-viewport {
+      flex: 1;
+      background: var(--bg-alabaster);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       COMMON IN-APP UI COMPONENTS
+       ========================================================================== */
+    .app-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .app-header-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-alabaster);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold-primary);
+      background: var(--bg-gold-soft);
+    }
+
+    .notif-dot {
+      background: #D9820B;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 1px 6px;
+    }
+
+    .app-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-gold {
+      background: var(--bg-gold-soft);
+      border: 1px solid var(--gold-border);
+    }
+
+    .card-green {
+      background: var(--bg-green-soft);
+      border: 1px solid var(--green-border);
+    }
+
+    .card-red {
+      background: var(--bg-red-soft);
+      border: 1px solid var(--red-border);
+    }
+
+    .card-amber {
+      background: var(--bg-amber-soft);
+      border: 1px solid var(--amber-border);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Responsive adaptation inside mobile mode */
+    .mode-mobile .grid-3,
+    .mode-mobile .grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mode-mobile .desktop-split {
+      grid-template-columns: 1fr !important;
+    }
+
+    .mode-tablet .grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .desktop-split {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-gold {
+      background: var(--gold-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-dark);
+    }
+
+    .btn-green {
+      background: var(--green-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-amber {
+      background: #C96A12;
+      color: #FFFFFF;
+    }
+
+    .btn-red {
+      background: var(--red-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-primary);
+      background: var(--bg-gold-soft);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 11.5px;
+      border-radius: 8px;
+    }
+
+    .input-field, .select-field {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .input-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    table.data-table th {
+      background: var(--bg-alabaster);
+      color: var(--text-secondary);
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    table.data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    .pill-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--bg-alabaster);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .pill-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .pill-tab.active {
+      background: var(--bg-surface);
+      color: var(--gold-dark);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border: 1px solid var(--gold-border);
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Captain Home 4-Button Grid */
+    .captain-4-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .captain-tile {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .captain-tile:hover {
+      border-color: var(--gold-primary);
+      background: var(--bg-gold-soft);
+      transform: translateY(-2px);
+    }
+
+    .captain-tile-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-dark);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .divider-line {
+      height: 1px;
+      background: #D9D5CD;
+      margin: 4px 0;
+    }
+
+    .notif-scroll {
+      max-height: 165px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notif-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid #D9820B;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .notif-item.urgent {
+      border-left-color: var(--red-primary);
+      background: var(--bg-red-soft);
+    }
+
+    /* Toast feedback banner */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #262421;
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      max-width: 380px;
+      border-left: 4px solid var(--gold-primary);
+    }
+
+    /* RTL support for Arabic/Urdu preview */
+    [dir="rtl"] .notif-item {
+      border-left: 1px solid var(--border-hairline);
+      border-right: 4px solid #D9820B;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       FIGMA PRESENTER TOP BAR & VIEWPORT / DISPLAY MODE SWITCHER
+       ======================================================================== -->
+  <header class="figma-topbar">
+    <div class="brand-lockup">
+      <div class="emblem-badge">FG</div>
+      <div>
+        <div class="brand-title">
+          FleetGuard Dubai — Interactive Figma Prototype
+          <span class="badge badge-core">Modular v1.0</span>
+        </div>
+        <div class="brand-sub">RTA-Approved Luxury Limousine Fleet Operating System • Phase 1 Basic Core + Phase 2/3 Expansion Previews</div>
+      </div>
+    </div>
+
+    <!-- Interactive Display Mode Switcher -->
+    <div class="device-switcher" role="group" aria-label="Display Viewport Switcher">
+      <button class="device-btn active" id="btn-mode-auto" onclick="setViewportMode('auto')">
+        ✨ Auto (Role Default)
+      </button>
+      <button class="device-btn" id="btn-mode-mobile" onclick="setViewportMode('mobile')">
+        📱 6"–7" Mobile (396×780)
+      </button>
+      <button class="device-btn" id="btn-mode-tablet" onclick="setViewportMode('tablet')">
+        📟 10" Tablet (820×760)
+      </button>
+      <button class="device-btn" id="btn-mode-desktop" onclick="setViewportMode('desktop')">
+        💻 14" Laptop (1320×740)
+      </button>
+    </div>
+
+    <div class="presenter-meta">
+      <button class="btn btn-outline btn-sm" onclick="toggleHostHelp()">☁️ Hosting & Share Guide</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       ROLE & MODULAR ARCHITECTURE SWITCHER RIBBON
+       ======================================================================== -->
+  <nav class="role-ribbon" aria-label="User Stories & Modules">
+    <button class="role-tab active" id="tab-login" onclick="selectRole('login')">
+      <div class="role-tab-top"><span>0. Unified Login</span><span>🔐</span></div>
+      <div class="role-tab-badges">
+        <span class="badge badge-core">Phase 1 Core</span>
+        <span class="badge badge-device">All Screens</span>
+      </div>
+    </button>
+
+    <button class="role-tab" id="tab-captain" onclick="selectRole('captain')">
+      <div class="role-tab-top"><span>1. Captain (Driver)</span><span>🚖</span></div>
+      <div class="role-tab-badges">
+        <span class="badge badge-core">Phase 1 Core</span>
+        <span class="badge badge-device">6"–7" Mobile</span>
+      </div>
+    </button>
+
+    <button class="role-tab" id="tab-manager" onclick="selectRole('manager')">
+      <div class="role-tab-top"><span>2. Fleet Manager</span><span>🛰️</span></div>
+      <div class="role-tab-badges">
+        <span class="badge badge-core">Phase 1 Core</span>
+        <span class="badge badge-device">10" Tablet / Web</span>
+      </div>
+    </button>
+
+    <button class="role-tab" id="tab-ops" onclick="selectRole('ops')">
+      <div class="role-tab-top"><span>4. Business Ops</span><span>📊</span></div>
+      <div class="role-tab-badges">
+        <span class="badge badge-core">Phase 1 Core</span>
+        <span class="badge badge-device">14" Laptop</span>
+      </div>
+    </button>
+
+    <button class="role-tab" id="tab-hr" onclick="selectRole('hr')">
+      <div class="role-tab-top"><span>3. HR & Payroll</span><span>🪪</span></div>
+      <div class="role-tab-badges">
+        <span class="badge badge-phase2">Phase 2 Expansion</span>
+        <span class="badge badge-device">14" Laptop</span>
+      </div>
+    </button>
+
+    <button class="role-tab" id="tab-finance" onclick="selectRole('finance')">
+      <div class="role-tab-top"><span>5. Finance & Accts</span><span>🧾</span></div>
+      <div class="role-tab-badges">
+        <span class="badge badge-phase3">Phase 3 Expansion</span>
+        <span class="badge badge-device">14" Laptop</span>
+      </div>
+    </button>
+
+    <button class="role-tab" id="tab-investor" onclick="selectRole('investor')">
+      <div class="role-tab-top"><span>6. Owner / Investor</span><span>📈</span></div>
+      <div class="role-tab-badges">
+        <span class="badge badge-phase3">Phase 3 Expansion</span>
+        <span class="badge badge-device">10" Tablet / Mobile</span>
+      </div>
+    </button>
+
+    <button class="role-tab" id="tab-banking" onclick="selectRole('banking')">
+      <div class="role-tab-top"><span>7. Banking & Audit</span><span>🏛️</span></div>
+      <div class="role-tab-badges">
+        <span class="badge badge-phase3">Phase 3 Expansion</span>
+        <span class="badge badge-device">14" Laptop (Read-Only)</span>
+      </div>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       CANVAS STAGE & RESPONSIVE DEVICE FRAME
+       ======================================================================== -->
+  <main class="canvas-stage">
+    <div class="stage-status-bar" id="stage-status-bar">
+      <div>
+        <strong id="status-role-label">0. Unified Role-Agnostic Login</strong> •
+        <span id="status-module-desc">Phase 1: Basic Core (Active) — Single Sign-In Gateway</span>
+      </div>
+      <div>
+        Active Display: <strong id="status-device-label">6"–7" Mobile (Auto-Recommended)</strong>
+      </div>
+    </div>
+
+    <!-- Optional Collapsible Hosting & Sharing Modal Banner -->
+    <div id="hosting-help-box" class="card card-gold" style="display:none; width:100%; max-width:1320px; margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <div class="section-label" style="margin:0;">How to Host & Share This Browser Prototype With Anyone</div>
+        <button class="btn btn-outline btn-sm" onclick="toggleHostHelp()">Close ✕</button>
+      </div>
+      <div class="grid-3" style="font-size:12px; color:var(--text-secondary);">
+        <div>
+          <strong style="color:var(--text-primary);">1. Instant Static Web Link (Recommended):</strong><br/>
+          Upload this single HTML file to <strong>Netlify Drop</strong>, <strong>Vercel</strong>, <strong>GitHub Pages</strong>, or <strong>Firebase Hosting</strong> to get an instant public URL (`https://fleetguard-demo.web.app`) that opens directly in any mobile or desktop browser.
+        </div>
+        <div>
+          <strong style="color:var(--text-primary);">2. Google Cloud Storage Web Hosting:</strong><br/>
+          Create a public Google Cloud Storage bucket (`storage.googleapis.com/fleetguard-demo/index.html`) to host directly inside your Google ecosystem with zero server cost.
+        </div>
+        <div>
+          <strong style="color:var(--text-primary);">3. Google Drive + Local Demo:</strong><br/>
+          Store this file in Google Drive for team version control and restricted sharing; recipients can download and double-click to open offline in Chrome/Safari with full interactivity.
+        </div>
+      </div>
+    </div>
+
+    <!-- The Responsive Device Bezel -->
+    <div class="device-shell mode-mobile" id="device-shell">
+      <div class="device-notch">
+        <span>9:41 AM • Etisalat 5G</span>
+        <span id="notch-device-tag">6.1" Smartphone Frame</span>
+        <span>100% 🔋</span>
+      </div>
+      <div class="device-viewport" id="app-viewport" dir="ltr">
+        <!-- Dynamic Role Views Render Here -->
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-banner" id="toast-banner"></div>
+
+  <script>
+    /* ==========================================================================
+       APPLICATION STATE & ROLE CONFIGURATION
+       ========================================================================== */
+    const state = {
+      role: 'login',
+      viewportMode: 'auto', // 'auto' | 'mobile' | 'tablet' | 'desktop'
+      lang: 'EN',
+      // Captain Sub-State
+      captainScreen: 'home', // 'home' | 'duty' | 'self' | 'vehicle' | 'support' | 'settings'
+      dutyTab: 'schedule',   // 'schedule' | 'shift' | 'business'
+      selfTab: 'basic',      // 'basic' | 'earnings' | 'km' | 'legal' | 'request'
+      vehicleTab: 'basic',   // 'basic' | 'compliance' | 'report'
+      shiftState: 'active',  // 'active' | 'takeover' | 'handover'
+      discrepancyEscalated: false,
+      ocrVerified: false,
+      // Manager Sub-State
+      managerDiscrepancyResolved: false,
+      // Ops Sub-State
+      selectedRtaCategory: 'Hybrid',
+      selectedRtaModel: 'Lexus ES 300h (1-Standard • 7-Yr RTA Life)'
+    };
+
+    const roleMeta = {
+      login: {
+        title: '0. Unified Role-Agnostic Login',
+        module: 'Phase 1: Basic Core (Active) — Email OTP Standard + UAE PASS',
+        recommended: 'mobile',
+        recommendedLabel: '6"–7" Mobile (All Screens Supported)'
+      },
+      captain: {
+        title: '1. Captain (Driver) — Mobile Companion',
+        module: 'Phase 1: Basic Core (Active) — Shifts, Takeover/Handover, Business OCR, Earnings & Vehicle',
+        recommended: 'mobile',
+        recommendedLabel: '6"–7" Mobile (Primary Field Device)'
+      },
+      manager: {
+        title: '2. Fleet Manager — Command & Telemetry',
+        module: 'Phase 1: Basic Core (Active) — Teltonika FMC003, 2 KM Discrepancies & Compliance Watchtower',
+        recommended: 'tablet',
+        recommendedLabel: '10" Tablet / Web'
+      },
+      ops: {
+        title: '4. Business Operations — Roster, RTA Master & Reconciliation',
+        module: 'Phase 1: Basic Core (Active) — RTA Vehicle Master, Shift Rosters & Multi-App Reconciliation',
+        recommended: 'desktop',
+        recommendedLabel: '14" Laptop / Desktop'
+      },
+      hr: {
+        title: '3. Human Resources (HR) — Modular Expansion Preview',
+        module: 'Phase 2 Expansion Module — Full KYC Vault, Visa/RTA Expiry & Holiday/Payroll Engine',
+        recommended: 'desktop',
+        recommendedLabel: '14" Laptop / Desktop'
+      },
+      finance: {
+        title: '5. Finance & Accounting — Modular Expansion Preview',
+        module: 'Phase 3 Expansion Module (Excluded from Basic Core) — Cab P&L, Tip Segregation & ERP/E-Invoicing',
+        recommended: 'desktop',
+        recommendedLabel: '14" Laptop / Desktop'
+      },
+      investor: {
+        title: '6. Vehicle Owner / Investor — Modular Expansion Preview',
+        module: 'Phase 3 Expansion Module — Role-Isolated ROI, Monthly Net Yield & Asset Health',
+        recommended: 'tablet',
+        recommendedLabel: '10" Tablet / Mobile Portal'
+      },
+      banking: {
+        title: '7. Banking & External Audit — Modular Expansion Preview',
+        module: 'Phase 3 Expansion Module — Strict Read-Only Cashflow, DSCR & Immutable Audit Trail',
+        recommended: 'desktop',
+        recommendedLabel: '14" Laptop / Desktop (Read-Only)'
+      }
+    };
+
+    const translations = {
+      EN: { dir: 'ltr', greeting: 'Welcome, Capt. Tariq Al-Mansoori', cab: 'Cab #DXB-L-4082 • Lexus ES 300h', duty: 'DUTY', self: 'Self', vehicle: 'Vehicle', support: 'Support', signout: 'Sign Out from App' },
+      UR: { dir: 'rtl', greeting: 'خوش آمدید، کیپٹن طارق المنصوری', cab: 'کیب #DXB-L-4082 • لیکسس ES 300h', duty: 'ڈی ذوٹی (DUTY)', self: 'ذاتی (Self)', vehicle: 'گاڑی (Vehicle)', support: 'مدد (Support)', signout: 'ایپ سے سائن آؤٹ کریں' },
+      AR: { dir: 'rtl', greeting: 'مرحباً، كابتن طارق المنصوري', cab: 'مركبة #DXB-L-4082 • لكزس ES 300h', duty: 'المناوبة (DUTY)', self: 'الملف الشخصي', vehicle: 'المركبة', support: 'الدعم', signout: 'تسجيل الخروج من التطبيق' },
+      HI: { dir: 'ltr', greeting: 'स्वागत है, कैप्टन तारिक अल-मंसूरी', cab: 'कैब #DXB-L-4082 • लेक्सस ES 300h', duty: 'ड्यूटी (DUTY)', self: 'स्वयं (Self)', vehicle: 'वाहन (Vehicle)', support: 'सहायता (Support)', signout: 'ऐप से साइन आउट करें' },
+      BN: { dir: 'ltr', greeting: 'স্বাগতম, ক্যাপ্টেন তারিক আল-মানসুরি', cab: 'ক্যাব #DXB-L-4082 • লেক্সাস ES 300h', duty: 'ডিউটি (DUTY)', self: 'নিজস্ব (Self)', vehicle: 'গাড়ি (Vehicle)', support: 'সহায়তা (Support)', signout: 'অ্যাপ থেকে সাইন আউট করুন' },
+      TL: { dir: 'ltr', greeting: 'Maligayang pagdating, Capt. Tariq Al-Mansoori', cab: 'Cab #DXB-L-4082 • Lexus ES 300h', duty: 'DUTY', self: 'Sarili (Self)', vehicle: 'Sasakyan', support: 'Suporta', signout: 'Mag-sign Out sa App' }
+    };
+
+    const rtaVehicleCatalog = {
+      'Hybrid': [
+        'Lexus ES 300h (1-Standard • 7-Yr RTA Life)',
+        'Toyota Highlander VXR (3-Standard • 7-Yr RTA Life)',
+        'Honda Accord HEV EXL (1-Standard • 7-Yr RTA Life)',
+        'BYD Song Flagship Hybrid (1-Standard • 7-Yr RTA Life)'
+      ],
+      'Electric': [
+        'Tesla Model Y (1-Standard • 7-Yr RTA Life • Tesla CAN)',
+        'BYD Han EV (1-Standard • 7-Yr RTA Life)',
+        'XPENG G6-LR / G9-LR (1-Standard • 7-Yr RTA Life)',
+        'Mercedes EQS 580 4M (2-Luxury • 7-Yr RTA Life)'
+      ],
+      'Sedan': [
+        'Mercedes S500 / S450 (2-Luxury • 5-Yr RTA Life)',
+        'BMW 520i / 735i (1-Standard / 2-Luxury)',
+        'Audi A6-40 / A8 Quattro (1-Standard / 2-Luxury)',
+        'Ford Taurus Titanium (1-Standard)'
+      ],
+      'SUV': [
+        'Cadillac Escalade ESV (2-Luxury)',
+        'GMC Yukon SLE / XL (1-Standard)',
+        'Chevrolet Tahoe LT / Suburban (1-Standard)',
+        'Lexus LX600 / Range Rover P400 (2-Luxury)'
+      ],
+      '7-Seater Family': [
+        'Mercedes V-Class 250 / 300 (3-Family)',
+        'Hyundai Staria / Palisade (3-Family)',
+        'Toyota Granvia Premium (3-Family)',
+        'GAC M8 / VW Multivan (3-Family)'
+      ]
+    };
+
+    /* ==========================================================================
+       CORE NAVIGATION & VIEWPORT CONTROLLERS
+       ========================================================================== */
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      el.textContent = msg;
+      el.style.display = 'flex';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3400);
+    }
+
+    function toggleHostHelp() {
+      const box = document.getElementById('hosting-help-box');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function setViewportMode(mode) {
+      state.viewportMode = mode;
+      ['auto', 'mobile', 'tablet', 'desktop'].forEach(m => {
+        document.getElementById('btn-mode-' + m).classList.toggle('active', m === mode);
+      });
+      applyViewportDimensions();
+    }
+
+    function applyViewportDimensions() {
+      const meta = roleMeta[state.role];
+      const effective = state.viewportMode === 'auto' ? meta.recommended : state.viewportMode;
+      const shell = document.getElementById('device-shell');
+      shell.className = 'device-shell mode-' + effective;
+
+      const notchMap = {
+        mobile: '6.1"–6.7" Smartphone Frame (396×780)',
+        tablet: '10.2" Tablet Frame (820×760)',
+        desktop: '14" Laptop / Desktop Frame (1320×740)'
+      };
+      document.getElementById('notch-device-tag').textContent = notchMap[effective];
+
+      const labelMap = {
+        mobile: '6"–7" Mobile',
+        tablet: '10" Tablet',
+        desktop: '14" Laptop / Desktop'
+      };
+      document.getElementById('status-device-label').textContent =
+        state.viewportMode === 'auto'
+          ? `${labelMap[effective]} (Auto-Recommended for Role)`
+          : `${labelMap[effective]} (Manual Override)`;
+    }
+
+    function selectRole(role) {
+      state.role = role;
+      document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+      const activeTab = document.getElementById('tab-' + role);
+      if (activeTab) activeTab.classList.add('active');
+
+      const meta = roleMeta[role];
+      document.getElementById('status-role-label').textContent = meta.title;
+      document.getElementById('status-module-desc').textContent = meta.module;
+
+      applyViewportDimensions();
+      renderApp();
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      renderApp();
+      showToast(`Language switched to ${lang} (${translations[lang].dir.toUpperCase()})`);
+    }
+
+    function renderApp() {
+      const viewport = document.getElementById('app-viewport');
+      const t = translations[state.lang] || translations.EN;
+      viewport.setAttribute('dir', state.role === 'captain' ? t.dir : 'ltr');
+
+      switch (state.role) {
+        case 'login': viewport.innerHTML = renderLoginView(); break;
+        case 'captain': viewport.innerHTML = renderCaptainView(); break;
+        case 'manager': viewport.innerHTML = renderManagerView(); break;
+        case 'ops': viewport.innerHTML = renderOpsView(); break;
+        case 'hr': viewport.innerHTML = renderHrPhase2View(); break;
+        case 'finance': viewport.innerHTML = renderFinancePhase3View(); break;
+        case 'investor': viewport.innerHTML = renderInvestorPhase3View(); break;
+        case 'banking': viewport.innerHTML = renderBankingPhase3View(); break;
+      }
+    }
+
+    /* ==========================================================================
+       0. UNIFIED ROLE-AGNOSTIC LOGIN VIEW
+       ========================================================================== */
+    function renderLoginView() {
+      return `
+        <div class="app-header">
+          <div class="app-header-title">
+            <span style="color:var(--gold-primary);">🇦🇪</span> FleetGuard Dubai
+          </div>
+          <select class="select-field" style="width:auto; margin:0; padding:5px 8px; font-size:12px;" onchange="setLanguage(this.value)">
+            ${['EN','UR','AR','HI','BN','TL'].map(l => `<option value="${l}" ${state.lang===l?'selected':''}>🌐 ${l}</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="app-body">
+          <div class="card card-gold" style="text-align:center;">
+            <div class="section-label">Unified Role-Agnostic Entry • Phase 1 Basic Core</div>
+            <div style="font-size:16px; font-weight:800; color:var(--text-primary);">RTA Luxury Limousine Fleet Portal</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">
+              One login screen automatically routes Captains, Fleet Managers, Operations, HR, Finance, Owners & Banks to their workspace.
+            </div>
+          </div>
+
+          <div class="card">
+            <label class="input-label">Employee / Stakeholder ID or Registered Email</label>
+            <input class="input-field" type="text" value="capt.tariq@fleetguard.ae" />
+
+            <label class="input-label" style="margin-top:10px;">Password</label>
+            <input class="input-field" type="password" value="••••••••••••" />
+
+            <div style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+              <button class="btn btn-gold" onclick="selectRole('captain')">Sign In with ID & Password →</button>
+              <button class="btn btn-green" onclick="showToast('Email OTP (Standard Included) sent to capt.tariq@fleetguard.ae')">
+                ✉️ Send Email OTP (Standard • Included)
+              </button>
+            </div>
+
+            <div class="divider-line" style="margin:12px 0;"></div>
+            <div class="section-label">Optional & UAE Digital Identity Channels</div>
+            <div class="grid-2" style="gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="showToast('WhatsApp / SMS / Telegram OTP triggered (Billed on Actuals)')">
+                💬 WA / SMS / TG OTP <span style="font-size:10px; color:var(--text-muted);">(Actuals)</span>
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="selectRole('captain')">
+                👆 Device Biometrics
+              </button>
+            </div>
+            <button class="btn btn-outline" style="width:100%; margin-top:8px; border-color:var(--gold-primary); background:var(--bg-gold-soft);" onclick="selectRole('captain')">
+              🇦🇪 Sign in with <strong>UAE PASS</strong> (OAuth 2.0 UUID Verified)
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="section-label">Client Demo Quick-Jump (Test Any Role Directly)</div>
+            <div class="grid-2" style="gap:8px;">
+              <button class="btn btn-green btn-sm" onclick="selectRole('captain')">1. Captain (Phase 1)</button>
+              <button class="btn btn-green btn-sm" onclick="selectRole('manager')">2. Fleet Manager (Phase 1)</button>
+              <button class="btn btn-green btn-sm" onclick="selectRole('ops')">4. Business Ops (Phase 1)</button>
+              <button class="btn btn-amber btn-sm" onclick="selectRole('hr')">3. HR Module (Phase 2)</button>
+              <button class="btn btn-outline btn-sm" onclick="selectRole('finance')">5. Finance (Phase 3)</button>
+              <button class="btn btn-outline btn-sm" onclick="selectRole('investor')">6. Investor (Phase 3)</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       1. CAPTAIN (DRIVER) — PHASE 1 BASIC CORE (RECOMMENDED: 6"-7" MOBILE)
+       ========================================================================== */
+    function renderCaptainHeader() {
+      const t = translations[state.lang] || translations.EN;
+      return `
+        <div class="app-header">
+          <button class="icon-btn" onclick="state.captainScreen='home'; renderApp();" title="Home">🏠</button>
+          <div style="text-align:center;">
+            <div style="font-size:13px; font-weight:800; color:var(--text-primary);">${t.cab}</div>
+            <div style="font-size:10.5px; color:var(--green-primary); font-weight:700;">● Teltonika FMC003 BLE Connected</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button class="icon-btn" onclick="state.captainScreen='home'; showToast('2 Active Alerts: Shift Takeover & RTA Permit Check');" title="Notifications">
+              <span style="color:#D9820B;">🔔</span><span class="notif-dot">2</span>
+            </button>
+            <select class="select-field" style="width:auto; margin:0; padding:4px 6px; font-size:11px;" onchange="setLanguage(this.value)">
+              ${['EN','UR','AR','HI','BN','TL'].map(l => `<option value="${l}" ${state.lang===l?'selected':''}>🌐${l}</option>`).join('')}
+            </select>
+            <button class="icon-btn" onclick="state.captainScreen='settings'; renderApp();" title="Settings">⚙️</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCaptainView() {
+      const t = translations[state.lang] || translations.EN;
+      let body = '';
+
+      if (state.captainScreen === 'home') {
+        body = `
+          <div class="card card-gold" style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div class="section-label">Active Shift • SHIFT-A (06:00 – 18:00)</div>
+              <div style="font-size:14.5px; font-weight:800;">${t.greeting}</div>
+              <div style="font-size:11.5px; color:var(--text-secondary); margin-top:2px;">RTA Permit: Valid • Allocated: 12h 00m</div>
+            </div>
+            <span class="badge badge-core">On Duty</span>
+          </div>
+
+          <!-- 4 Clean Primary Home Buttons -->
+          <div class="captain-4-grid">
+            <div class="captain-tile" onclick="state.captainScreen='duty'; renderApp();">
+              <div class="captain-tile-icon">📋</div>
+              <div style="font-size:14px; font-weight:800;">${t.duty}</div>
+              <div style="font-size:11px; color:var(--text-secondary);">Schedule • Shift • Business</div>
+            </div>
+            <div class="captain-tile" onclick="state.captainScreen='self'; renderApp();">
+              <div class="captain-tile-icon">🪪</div>
+              <div style="font-size:14px; font-weight:800;">${t.self}</div>
+              <div style="font-size:11px; color:var(--text-secondary);">KYC • Earnings • KM • Request</div>
+            </div>
+            <div class="captain-tile" onclick="state.captainScreen='vehicle'; renderApp();">
+              <div class="captain-tile-icon">🚘</div>
+              <div style="font-size:14px; font-weight:800;">${t.vehicle}</div>
+              <div style="font-size:11px; color:var(--text-secondary);">Specs • Compliances • Report</div>
+            </div>
+            <div class="captain-tile" onclick="state.captainScreen='support'; renderApp();">
+              <div class="captain-tile-icon">🎧</div>
+              <div style="font-size:14px; font-weight:800;">${t.support}</div>
+              <div style="font-size:11px; color:var(--text-secondary);">HR • Tech • Ops + AI Hotspots</div>
+            </div>
+          </div>
+
+          <div class="divider-line"></div>
+
+          <!-- Yellow Bell Icon + Scrollable Notifications -->
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <div style="font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:6px;">
+                <span style="color:#D9820B; font-size:15px;">🔔</span> Notifications & Action Alerts
+              </div>
+              <span class="badge badge-phase2">2 Unread</span>
+            </div>
+            <div class="notif-scroll">
+              <div class="notif-item" onclick="state.captainScreen='duty'; state.dutyTab='shift'; state.shiftState='takeover'; renderApp();">
+                <strong>🔄 Incoming Shift Takeover Ready (Tap to Open)</strong><br/>
+                <span style="color:var(--text-secondary);">Outgoing Capt. Bilal logged Handover at Dubai Marina Walk (Odo: 48,214 KM). Verify photo + BLE proximity.</span>
+              </div>
+              <div class="notif-item urgent" onclick="state.captainScreen='vehicle'; state.vehicleTab='compliance'; renderApp();">
+                <strong>⚠️ Daily Compliance Reminder (Driver + Manager + Ops)</strong><br/>
+                <span style="color:var(--text-secondary);">RTA Limousine Card renewal due in 14 days. Daily alerts active until renewed.</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-outline" style="width:100%; border-color:var(--red-border); color:var(--red-primary);" onclick="selectRole('login')">
+            🚪 ${t.signout}
+          </button>
+        `;
+      } else if (state.captainScreen === 'duty') {
+        body = renderCaptainDuty();
+      } else if (state.captainScreen === 'self') {
+        body = renderCaptainSelf();
+      } else if (state.captainScreen === 'vehicle') {
+        body = renderCaptainVehicle();
+      } else if (state.captainScreen === 'support') {
+        body = renderCaptainSupport();
+      } else if (state.captainScreen === 'settings') {
+        body = renderCaptainSettings();
+      }
+
+      return renderCaptainHeader() + `<div class="app-body">${body}</div>`;
+    }
+
+    function renderCaptainDuty() {
+      let sub = '';
+      if (state.dutyTab === 'schedule') {
+        sub = `
+          <div class="card">
+            <div class="section-label">Roster & Allocated Shift Hours</div>
+            <div class="grid-2" style="gap:8px; margin-bottom:10px;">
+              <div><label class="input-label">Start Date</label><input class="input-field" type="date" value="2026-12-01" /></div>
+              <div><label class="input-label">End Date</label><input class="input-field" type="date" value="2026-12-07" /></div>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Shift</th><th>Start–End</th><th>Alloc.</th></tr></thead>
+              <tbody>
+                <tr><td>03 Dec</td><td><strong>SHIFT-A</strong></td><td>06:00–18:00</td><td>12h</td></tr>
+                <tr><td>04 Dec</td><td><strong>SHIFT-A</strong></td><td>06:00–18:00</td><td>12h</td></tr>
+                <tr><td>05 Dec</td><td><span class="badge badge-core">Off-Day</span></td><td>—</td><td>0h</td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="showToast('Schedule exported to PDF!')">📄 Export PDF</button>
+              <button class="btn btn-gold btn-sm" style="flex:1;" onclick="showToast('Combined Non-Working Day / Holiday request routed to HR/Manager!')">🗓️ Request Off-Day / Holiday</button>
+            </div>
+          </div>
+        `;
+      } else if (state.dutyTab === 'shift') {
+        sub = `
+          <div class="card">
+            <div class="section-label">Dynamic Shift Actions (Color-Coded by Cashflow Direction)</div>
+            <div class="grid-2" style="gap:8px; margin-bottom:12px;">
+              <button class="btn btn-green btn-sm" onclick="state.shiftState='active'; renderApp();">▶ Start Shift (Inflow)</button>
+              <button class="btn btn-green btn-sm" onclick="state.shiftState='takeover'; renderApp();">🔄 Shift Takeover</button>
+              <button class="btn btn-amber btn-sm" onclick="state.shiftState='handover'; renderApp();">🤝 Shift Handover</button>
+              <button class="btn btn-amber btn-sm" onclick="showToast('End Shift logged with GPS & Timestamp!')">⏹ End Shift</button>
+            </div>
+
+            ${state.shiftState === 'takeover' ? `
+              <div class="card card-green" style="margin-bottom:10px;">
+                <div style="font-size:12.5px; font-weight:800; color:var(--green-dark);">📍 Handover Pin: Dubai Marina Walk (25.0772° N, 55.1332° E)</div>
+                <div style="font-size:11px; color:var(--text-secondary); margin-top:2px;">Outgoing Captain: Bilal Ahmed • Teltonika FMC003 BLE Proximity: <strong>Verified (1.2m)</strong></div>
+              </div>
+              <table class="data-table" style="margin-bottom:10px;">
+                <thead><tr><th>Odometer</th><th>Fuel</th><th>Battery (HV)</th><th>Date & Time</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>48,214 KM</strong></td><td>78%</td><td>84%</td><td>03 Dec, 05:54</td></tr>
+                </tbody>
+              </table>
+              <div class="grid-2" style="gap:8px; margin-bottom:8px;">
+                <button class="btn btn-gold btn-sm" onclick="showToast('Live Camera Photo Captured with Date, Time & GPS Watermark (Gallery Blocked)')">📷 Capture Fresh Odo Photo</button>
+                <button class="btn btn-red btn-sm" onclick="state.discrepancyEscalated=true; renderApp(); showToast('⚠️ +2 KM Variance (48,216 vs 48,214 KM) Auto-Escalated to Fleet Manager!')">⚠️ Simulate +2 KM Gap</button>
+              </div>
+              ${state.discrepancyEscalated ? `
+                <div class="card card-red" style="font-size:11.5px;">
+                  <strong>🚨 2 KM Discrepancy Escalated to Fleet Manager:</strong><br/>
+                  Handover Odo: 48,214 KM vs. Takeover Odo: 48,216 KM. Manager approval required before closing audit flag.
+                </div>
+              ` : ''}
+            ` : `
+              <div class="card card-alabaster" style="font-size:12px;">
+                <strong>Current Active Shift: SHIFT-A</strong><br/>
+                Login Time: 06:02 AM • Start Odo: 48,214 KM • Live FMC003 Odo: 48,342 KM (+128 KM driven).
+              </div>
+            `}
+          </div>
+        `;
+      } else {
+        sub = `
+          <div class="card">
+            <div class="section-label">Daily App Business Entry + OCR Verification</div>
+            <div class="grid-2" style="gap:8px;">
+              <div><label class="input-label">Uber (AED)</label><input class="input-field" type="number" value="420" /></div>
+              <div><label class="input-label">Bolt (AED)</label><input class="input-field" type="number" value="285" /></div>
+              <div><label class="input-label">Yango / Zed (AED)</label><input class="input-field" type="number" value="190" /></div>
+              <div><label class="input-label">PoS / Corporate (AED)</label><input class="input-field" type="number" value="150" /></div>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="state.ocrVerified=true; renderApp(); showToast('OCR Verified: Date (03 Dec), Captain (Tariq), Plate (DXB-L-4082) Matched!')">
+                🧾 Snap App Screenshot (OCR)
+              </button>
+              <button class="btn btn-green btn-sm" style="flex:1;" onclick="showToast('Daily Business Total (AED 1,045) Submitted!')">
+                ✓ Submit Business
+              </button>
+            </div>
+            ${state.ocrVerified ? `
+              <div class="card card-green" style="margin-top:8px; font-size:11.5px;">
+                <strong>✅ OCR Cross-Check Passed:</strong> Date, Captain Name & Cab Plate verified against screenshot.
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="pill-tabs">
+          <button class="pill-tab ${state.dutyTab==='schedule'?'active':''}" onclick="state.dutyTab='schedule'; renderApp();">📅 Schedule</button>
+          <button class="pill-tab ${state.dutyTab==='shift'?'active':''}" onclick="state.dutyTab='shift'; renderApp();">🔄 SHIFT-'A'</button>
+          <button class="pill-tab ${state.dutyTab==='business'?'active':''}" onclick="state.dutyTab='business'; renderApp();">💰 Business</button>
+        </div>
+        ${sub}
+      `;
+    }
+
+    function renderCaptainSelf() {
+      let sub = '';
+      if (state.selfTab === 'basic') {
+        sub = `
+          <div class="card">
+            <div class="section-label">Verified Captain Profile (Live-Camera KYC + OTP Contacts)</div>
+            <div style="font-size:12px; line-height:1.6;">
+              <strong>Name:</strong> Tariq Al-Mansoori (ID: CAP-1042)<br/>
+              <strong>Emirates ID:</strong> 784-1990-XXXXXXX-1 <span class="badge badge-core">Live Camera Watermarked</span><br/>
+              <strong>Mobile:</strong> +971 50 482 9104 <button class="btn btn-outline btn-sm" onclick="showToast('OTP sent to verify new mobile number')">Edit (OTP)</button><br/>
+              <strong>Email:</strong> capt.tariq@fleetguard.ae <span class="badge badge-core">Standard OTP</span>
+            </div>
+          </div>
+        `;
+      } else if (state.selfTab === 'earnings') {
+        sub = `
+          <div class="card">
+            <div class="section-label">Earnings Drill-Down (Ops vs. App Data + Separate Tips)</div>
+            <div class="grid-2" style="gap:8px; margin-bottom:10px;">
+              <div class="card card-green" style="padding:10px;">
+                <div style="font-size:11px; color:var(--text-secondary);">As Per Operations Team</div>
+                <div class="kpi-value" style="font-size:17px;">AED 18,450</div>
+              </div>
+              <div class="card card-gold" style="padding:10px;">
+                <div style="font-size:11px; color:var(--text-secondary);">As Per App Data (Polled)</div>
+                <div class="kpi-value" style="font-size:17px;">AED 18,390</div>
+              </div>
+            </div>
+            <div class="card card-amber" style="padding:10px; font-size:12px; margin-bottom:8px;">
+              <strong>Discrepancy: AED 60.00</strong> (1 Corporate PoS slip pending settlement)
+            </div>
+            <div class="card card-green" style="padding:10px; font-size:12px;">
+              <strong>🎁 Captain Tips (Strictly Segregated): AED 640.00</strong><br/>
+              <span style="font-size:11px; color:var(--text-secondary);">100% payable to Captain; excluded from company/investor revenue split.</span>
+            </div>
+          </div>
+        `;
+      } else if (state.selfTab === 'km') {
+        sub = `
+          <div class="card">
+            <div class="section-label">Shift-Wise Login / Logout KM</div>
+            <table class="data-table">
+              <thead><tr><th>Shift</th><th>Login KM</th><th>Logout KM</th><th>Net KM</th></tr></thead>
+              <tbody>
+                <tr><td>03 Dec • SHIFT-A</td><td>48,214</td><td>48,342 (Live)</td><td><strong>128 KM</strong></td></tr>
+                <tr><td>02 Dec • SHIFT-A</td><td>47,940</td><td>48,214</td><td><strong>274 KM</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (state.selfTab === 'legal') {
+        sub = `
+          <div class="card">
+            <div class="section-label">Digital Legal & Permit Wallet</div>
+            <div style="font-size:12px; line-height:1.8;">
+              ✅ <strong>UAE Driving License:</strong> Valid until 18 Oct 2028<br/>
+              ⚠️ <strong>RTA Limousine Permit:</strong> Expires in 14 Days (Daily Alert Active)<br/>
+              ✅ <strong>Residency Visa & EID:</strong> Valid until 04 Mar 2028
+            </div>
+          </div>
+        `;
+      } else {
+        sub = `
+          <div class="card">
+            <div class="section-label">Voice-Enabled HR / Leave / Salary Request</div>
+            <select class="select-field"><option>Holiday / Non-Working Day Request</option><option>Salary / Tip Query</option><option>Document Renewal Appointment</option></select>
+            <textarea class="input-field" rows="2" placeholder="Type details or tap Voice Dictation..."></textarea>
+            <div style="margin-top:8px; display:flex; gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="showToast('🎙️ Recording voice note in Urdu/Arabic/English...')">🎙️ Voice Audio</button>
+              <button class="btn btn-gold btn-sm" style="flex:1;" onclick="showToast('Request submitted with audio attachment!')">Submit Request</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="pill-tabs">
+          <button class="pill-tab ${state.selfTab==='basic'?'active':''}" onclick="state.selfTab='basic'; renderApp();">Basic</button>
+          <button class="pill-tab ${state.selfTab==='earnings'?'active':''}" onclick="state.selfTab='earnings'; renderApp();">Earnings</button>
+          <button class="pill-tab ${state.selfTab==='km'?'active':''}" onclick="state.selfTab='km'; renderApp();">KM</button>
+          <button class="pill-tab ${state.selfTab==='legal'?'active':''}" onclick="state.selfTab='legal'; renderApp();">Legal</button>
+          <button class="pill-tab ${state.selfTab==='request'?'active':''}" onclick="state.selfTab='request'; renderApp();">Request</button>
+        </div>
+        ${sub}
+      `;
+    }
+
+    function renderCaptainVehicle() {
+      let sub = '';
+      if (state.vehicleTab === 'basic') {
+        sub = `
+          <div class="card">
+            <div class="section-label">Assigned RTA-Approved Vehicle (Basic Info Default)</div>
+            <div style="font-size:13px; font-weight:800;">Lexus ES 300h Hybrid • Plate: DXB-L-4082</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-top:4px; line-height:1.6;">
+              <strong>RTA Category:</strong> 1-Standard (Hybrid • 7-Yr RTA Age Eligibility)<br/>
+              <strong>Telemetry Unit:</strong> Teltonika FMC003 (4G OBD-II + BLE 4.0)<br/>
+              <strong>Powertrain Config:</strong> Fuel + Hybrid HV Battery Active
+            </div>
+          </div>
+        `;
+      } else if (state.vehicleTab === 'compliance') {
+        sub = `
+          <div class="card card-amber">
+            <div class="section-label">Compliances (Daily 3-Way Alerts: Driver + Manager + Ops)</div>
+            <div style="font-size:12px; line-height:1.8;">
+              ✅ <strong>Mulkiya Registration:</strong> Valid (210 days left)<br/>
+              ✅ <strong>Comprehensive Insurance:</strong> Valid (210 days left)<br/>
+              ⚠️ <strong>RTA Annual Passing / Fitness:</strong> Due in 14 days (Escalated daily)
+            </div>
+          </div>
+        `;
+      } else {
+        sub = `
+          <div class="card">
+            <div class="section-label">2-Photo Fuel/EV Tally & Voice-to-Text AI Issue Report</div>
+            <select class="select-field">
+              <option>Fuel Filling / EV Charging Log (2-Photo + Receipt)</option>
+              <option>Tyre Tread / Body Condition Check</option>
+              <option>OBD / Dashboard Warning Light</option>
+            </select>
+            <div class="grid-2" style="gap:8px; margin-top:8px;">
+              <button class="btn btn-outline btn-sm" onclick="showToast('Mandatory Closure Pump/Charger Photo Captured (Watermarked)')">📷 Pump / Charger Photo</button>
+              <button class="btn btn-outline btn-sm" onclick="showToast('Printed Receipt OCR Tallied: AED 142.50 (48.3L Special 95)')">🧾 Printed Receipt Photo</button>
+            </div>
+            <button class="btn btn-gold btn-sm" style="width:100%; margin-top:8px;" onclick="showToast('🎙️ Speech-to-Text AI categorized & submitted report!')">
+              🎙️ Voice-to-Text Issue Dictation & Submit
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="pill-tabs">
+          <button class="pill-tab ${state.vehicleTab==='basic'?'active':''}" onclick="state.vehicleTab='basic'; renderApp();">Basic Info</button>
+          <button class="pill-tab ${state.vehicleTab==='compliance'?'active':''}" onclick="state.vehicleTab='compliance'; renderApp();">Compliances</button>
+          <button class="pill-tab ${state.vehicleTab==='report'?'active':''}" onclick="state.vehicleTab='report'; renderApp();">Report</button>
+        </div>
+        ${sub}
+      `;
+    }
+
+    function renderCaptainSupport() {
+      return `
+        <div class="card">
+          <div class="section-label">Multi-Department Support Desk (HR / Tech / Ops)</div>
+          <select class="select-field">
+            <option>Operations — Earnings / Roster Discrepancy</option>
+            <option>Technical — OBD / BLE / App Sync Issue</option>
+            <option>HR — Visa / Permit / Leave Query</option>
+          </select>
+          <textarea class="input-field" rows="2" placeholder="Describe your issue..."></textarea>
+          <button class="btn btn-gold btn-sm" style="width:100%; margin-top:8px;" onclick="showToast('Support ticket routed to assigned department!')">Submit Ticket</button>
+        </div>
+
+        <div class="card card-green">
+          <div class="section-label">✨ AI Ride-Demand Guidance (Next 30 Mins • 5 KM Radius)</div>
+          <div style="font-size:12px; color:var(--text-primary); line-height:1.5;">
+            Based on historical fleet trip patterns around your current GPS location:<br/>
+            • <strong>DIFC Gate Village (2.1 km):</strong> High corporate pickup probability (10:15–11:00 AM)<br/>
+            • <strong>Dubai Mall / Downtown Blvd (3.4 km):</strong> Steady tourist & hotel departures
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCaptainSettings() {
+      return `
+        <div class="card">
+          <div class="section-label">App Preferences & Security</div>
+          <div style="font-size:12.5px; line-height:2;">
+            🌐 <strong>Language:</strong> 6 Languages (EN / UR / AR / HI / BN / TL)<br/>
+            🔔 <strong>In-App Messenger & Alerts:</strong> Enabled<br/>
+            👆 <strong>Biometric Fast Login:</strong> Enabled<br/>
+            📡 <strong>Offline Shift Queue:</strong> 0 Pending Events (Synced)
+          </div>
+          <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="state.captainScreen='home'; renderApp();">← Back to Home</button>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       2. FLEET MANAGER — PHASE 1 BASIC CORE (RECOMMENDED: 10" TABLET / WEB)
+       ========================================================================== */
+    function renderManagerView() {
+      return `
+        <div class="app-header">
+          <div class="app-header-title">🛰️ Fleet Manager — Command & Telemetry <span class="badge badge-core">Phase 1 Basic Core</span></div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="showToast('30-Day Rolling GPS Breadcrumbs exported as KML & GeoJSON!')">📥 Export 30d KML/GeoJSON</button>
+          </div>
+        </div>
+
+        <div class="app-body">
+          <div class="grid-4">
+            <div class="card card-green"><div class="section-label">Active on Shift</div><div class="kpi-value">42 Cabs</div><div class="kpi-sub">Teltonika FMC003 Online</div></div>
+            <div class="card card-gold"><div class="section-label">Ready for Takeover</div><div class="kpi-value">6 Cabs</div><div class="kpi-sub">BLE Proximity Armed</div></div>
+            <div class="card card-red"><div class="section-label">2 KM Discrepancies</div><div class="kpi-value">${state.managerDiscrepancyResolved ? '0 Open' : '1 Alert'}</div><div class="kpi-sub">Odometer Gap Escalation</div></div>
+            <div class="card card-amber"><div class="section-label">Compliance Watch</div><div class="kpi-value">3 Due</div><div class="kpi-sub">Daily 3-Way Alerts Active</div></div>
+          </div>
+
+          <div class="desktop-split">
+            <div class="card">
+              <div class="section-label">🚨 Handover Discrepancy & Unassigned Movement Queue</div>
+              ${!state.managerDiscrepancyResolved ? `
+                <div class="card card-red" style="margin-bottom:10px;">
+                  <div style="font-size:13px; font-weight:800; color:var(--red-primary);">Cab #DXB-L-4082 • +2 KM Odometer Gap Between Shifts</div>
+                  <div style="font-size:12px; color:var(--text-secondary); margin:4px 0;">
+                    Handover Odo (Capt. Bilal): <strong>48,214 KM</strong> → Takeover Odo (Capt. Tariq): <strong>48,216 KM</strong><br/>
+                    Teltonika FMC003 Ignition Event detected at 05:57 AM without active BLE shift token.
+                  </div>
+                  <div style="display:flex; gap:8px; margin-top:8px;">
+                    <button class="btn btn-green btn-sm" onclick="state.managerDiscrepancyResolved=true; renderApp(); showToast('Approved as authorized parking relocation!');">✓ Approve Relocation</button>
+                    <button class="btn btn-red btn-sm" onclick="state.managerDiscrepancyResolved=true; renderApp(); showToast('Flagged as unauthorized movement & logged to HR/Ops!');">⚠️ Flag Unauthorized Use</button>
+                  </div>
+                </div>
+              ` : `
+                <div class="card card-green" style="font-size:12px;">
+                  ✅ All handover odometer variances reviewed and logged with audit timestamps.
+                </div>
+              `}
+
+              <div class="section-label" style="margin-top:12px;">OBD-II Health, Tyre & Body Condition Checks</div>
+              <table class="data-table">
+                <thead><tr><th>Cab</th><th>Model</th><th>OBD Status</th><th>Tyre / Body Check</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>DXB-L-4082</strong></td><td>Lexus ES 300h</td><td><span class="badge badge-core">No DTCs • 12.6V</span></td><td>Verified Today 06:00</td></tr>
+                  <tr><td><strong>DXB-L-4109</strong></td><td>Tesla Model Y</td><td><span class="badge badge-core">SoC 81% • CAN OK</span></td><td>Verified Yesterday</td></tr>
+                  <tr><td><strong>DXB-L-4115</strong></td><td>GMC Yukon SLE</td><td><span class="badge badge-phase2">P0420 Sensor</span></td><td>Workshop Slot 14:00</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <div class="section-label">Live Fleet Command Map (Dubai Zones)</div>
+              <div style="background:#EAE6DC; border:1px solid var(--border-hairline); border-radius:12px; padding:14px; min-height:220px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div style="font-size:12px; font-weight:700;">🗺️ Live GPS + 30-Day Rolling Breadcrumbs</div>
+                <div style="font-size:11.5px; color:var(--text-secondary); line-height:1.7;">
+                  🟢 <strong>DXB-L-4082</strong> — Sheikh Zayed Rd (68 km/h • Active Shift)<br/>
+                  🟢 <strong>DXB-L-4109</strong> — DXB Airport T3 Pickup Zone<br/>
+                  🟡 <strong>DXB-L-4094</strong> — Dubai Marina Walk (Parked • Takeover Pending)<br/>
+                  🔴 <strong>DXB-L-4115</strong> — Al Quoz Service Bay (Maintenance)
+                </div>
+                <div style="font-size:10.5px; color:var(--text-muted);">Raw GPS coordinates stored without reverse-geocoding API overhead.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       4. BUSINESS OPERATIONS — PHASE 1 BASIC CORE (RECOMMENDED: 14" LAPTOP)
+       ========================================================================== */
+    function renderOpsView() {
+      const models = rtaVehicleCatalog[state.selectedRtaCategory] || [];
+      return `
+        <div class="app-header">
+          <div class="app-header-title">📊 Business Operations — Rosters, RTA Master & Reconciliation <span class="badge badge-core">Phase 1 Basic Core</span></div>
+          <button class="btn btn-gold btn-sm" onclick="showToast('Daily reconciled revenue locked for Finance & Owner reporting!')">🔒 Lock Daily Reconciliation</button>
+        </div>
+
+        <div class="app-body">
+          <div class="desktop-split">
+            <div class="card">
+              <div class="section-label">Multi-App Revenue Reconciliation (Captain Entry vs. App Polled Data)</div>
+              <table class="data-table">
+                <thead><tr><th>Cab</th><th>Captain</th><th>Captain Entry + OCR</th><th>App Polled Data</th><th>Variance</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>DXB-L-4082</strong></td><td>Tariq M.</td><td>AED 1,045</td><td>AED 1,045</td><td>AED 0</td>
+                    <td><span class="badge badge-core">Matched</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>DXB-L-4109</strong></td><td>Kamran R.</td><td>AED 1,180</td><td>AED 1,120</td><td style="color:var(--red-primary); font-weight:700;">+AED 60</td>
+                    <td><button class="btn btn-outline btn-sm" onclick="showToast('PoS receipt verified & matched!')">Verify Slip</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>DXB-L-4094</strong></td><td>Bilal A.</td><td>AED 940</td><td>AED 940</td><td>AED 0</td>
+                    <td><span class="badge badge-core">Matched</span></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="section-label" style="margin-top:14px;">Roster-Locked Shift Pairing Control</div>
+              <div style="font-size:12px; color:var(--text-secondary);">
+                Handovers are locked to scheduled incoming/outgoing captains (e.g., <strong>Bilal A. → Tariq M.</strong> on DXB-L-4082). Unscheduled swaps require Ops/Manager override.
+              </div>
+            </div>
+
+            <div class="card card-gold">
+              <div class="section-label">🇦🇪 RTA-Approved Luxury Vehicle Master Onboarding</div>
+              <div style="font-size:11.5px; color:var(--text-secondary); margin-bottom:8px;">
+                Pre-loaded with Dubai RTA's 5 official categories. Selecting a model auto-configures Fuel/Battery fields and 7-year EV/Hybrid age rules.
+              </div>
+              <label class="input-label">1. Select RTA Category</label>
+              <select class="select-field" onchange="state.selectedRtaCategory=this.value; state.selectedRtaModel=rtaVehicleCatalog[this.value][0]; renderApp();">
+                ${Object.keys(rtaVehicleCatalog).map(cat => `<option value="${cat}" ${state.selectedRtaCategory===cat?'selected':''}>${cat}</option>`).join('')}
+              </select>
+
+              <label class="input-label" style="margin-top:8px;">2. Select RTA-Approved Make & Model</label>
+              <select class="select-field" onchange="state.selectedRtaModel=this.value; renderApp();">
+                ${models.map(m => `<option value="${m}" ${state.selectedRtaModel===m?'selected':''}>${m}</option>`).join('')}
+              </select>
+
+              <div class="card" style="margin-top:10px; font-size:11.5px;">
+                <strong>Auto-Configured Vehicle Profile:</strong><br/>
+                • Model: <strong>${state.selectedRtaModel}</strong><br/>
+                • Shift Table Fields: <strong>${state.selectedRtaCategory==='Hybrid' ? 'Odometer + Fuel + Hybrid Battery' : state.selectedRtaCategory==='Electric' ? 'Odometer + EV Battery (Fuel = N/A)' : 'Odometer + Fuel (Battery = N/A)'}</strong><br/>
+                • Hardware Link: <strong>Teltonika FMC003 (IMEI Ready)</strong>
+              </div>
+              <button class="btn btn-green btn-sm" style="width:100%; margin-top:8px;" onclick="showToast('Vehicle onboarded with RTA category rules!')">+ Onboard Vehicle to Fleet</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       3. HR & PAYROLL — PHASE 2 EXPANSION MODULE PREVIEW (14" LAPTOP)
+       ========================================================================== */
+    function renderHrPhase2View() {
+      return `
+        <div class="app-header">
+          <div class="app-header-title">🪪 Human Resources (HR) & Payroll <span class="badge badge-phase2">Phase 2 Expansion Module</span></div>
+          <button class="btn btn-gold btn-sm" onclick="showToast('Monthly Eligible Working-Day Payroll Sheet exported!')">📤 Export Payroll Sheet</button>
+        </div>
+        <div class="app-body">
+          <div class="card card-amber">
+            <div class="section-label">Modular Architecture Notice — Phase 2 Expansion</div>
+            <div style="font-size:12.5px;">
+              Excluded from the lean Phase 1 Basic Core so you can launch fast, and plugs seamlessly into existing Captain shift logs & KYC records when activated.
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-label">Digital Captain KYC Vault & Automated Expiry Watchtower</div>
+            <table class="data-table">
+              <thead><tr><th>Captain</th><th>Emirates ID & Visa</th><th>UAE License & RTA Card</th><th>Eligible Days</th><th>Leave / Holiday Status</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Tariq Al-Mansoori</strong></td><td><span class="badge badge-core">Verified (2028)</span></td><td><span class="badge badge-phase2">RTA Due 14d</span></td><td>26 / 26 Days</td><td>Off-Day Request Pending</td></tr>
+                <tr><td><strong>Bilal Ahmed</strong></td><td><span class="badge badge-core">Verified (2027)</span></td><td><span class="badge badge-core">Valid (2027)</span></td><td>25 / 26 Days</td><td>1 Approved Holiday</td></tr>
+                <tr><td><strong>Kamran Raza</strong></td><td><span class="badge badge-core">Verified (2028)</span></td><td><span class="badge badge-core">Valid (2028)</span></td><td>26 / 26 Days</td><td>Active Roster</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       5. FINANCE & ACCOUNTING — PHASE 3 EXPANSION MODULE PREVIEW (14" LAPTOP)
+       ========================================================================== */
+    function renderFinancePhase3View() {
+      return `
+        <div class="app-header">
+          <div class="app-header-title">🧾 Finance & Accounting ERP Layer <span class="badge badge-phase3">Phase 3 Expansion Module</span></div>
+          <button class="btn btn-outline btn-sm" onclick="showToast('Journal & VAT summary synced to Accredited ERP / ASP Connector!')">🔗 Sync ERP / E-Invoice ASP</button>
+        </div>
+        <div class="app-body">
+          <div class="card card-amber">
+            <div class="section-label">Modular Architecture Notice — Phase 3 Expansion (Excluded From Basic Core)</div>
+            <div style="font-size:12.5px;">
+              Designed as a modular add-on so the initial system stays lean, then expands into cab-wise P&L, strict tip segregation, receipt audits, and UAE PINT AE e-invoicing connectors.
+            </div>
+          </div>
+          <div class="grid-4">
+            <div class="card card-green"><div class="section-label">Reconciled Revenue</div><div class="kpi-value">AED 214,800</div><div class="kpi-sub">Settled: 94% • Pending: 6%</div></div>
+            <div class="card card-gold"><div class="section-label">Segregated Captain Tips</div><div class="kpi-value">AED 12,450</div><div class="kpi-sub">100% Pass-Through to Drivers</div></div>
+            <div class="card"><div class="section-label">Verified Fuel / EV</div><div class="kpi-value">AED 28,910</div><div class="kpi-sub">2-Photo Receipt Tallied</div></div>
+            <div class="card card-green"><div class="section-label">Net Fleet Yield</div><div class="kpi-value">AED 118,200</div><div class="kpi-sub">After Salik, Fines & OpEx</div></div>
+          </div>
+          <div class="card">
+            <div class="section-label">Settlement States & Expense Receipt Audit</div>
+            <table class="data-table">
+              <thead><tr><th>Cab</th><th>Gross Revenue</th><th>Fuel / EV (2-Photo)</th><th>Salik & Fines</th><th>Captain Tips (Separate)</th><th>Settlement State</th></tr></thead>
+              <tbody>
+                <tr><td><strong>DXB-L-4082</strong></td><td>AED 24,800</td><td>AED 2,640 (Hybrid)</td><td>AED 820</td><td>AED 1,120</td><td><span class="badge badge-core">Settled</span></td></tr>
+                <tr><td><strong>DXB-L-4109</strong></td><td>AED 26,150</td><td>AED 1,190 (EV kWh)</td><td>AED 790</td><td>AED 1,340</td><td><span class="badge badge-phase2">Pending Corp.</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       6. VEHICLE OWNER / INVESTOR — PHASE 3 EXPANSION MODULE PREVIEW
+       ========================================================================== */
+    function renderInvestorPhase3View() {
+      return `
+        <div class="app-header">
+          <div class="app-header-title">📈 Vehicle Owner / Investor Portal <span class="badge badge-phase3">Phase 3 Expansion</span></div>
+          <button class="btn btn-gold btn-sm" onclick="showToast('Monthly Investor Yield PDF Statement Downloaded!')">📄 Download Statement</button>
+        </div>
+        <div class="app-body">
+          <div class="grid-3">
+            <div class="card card-gold"><div class="section-label">Owned Fleet</div><div class="kpi-value">3 Cabs</div><div class="kpi-sub">Role-Isolated Asset View</div></div>
+            <div class="card card-green"><div class="section-label">Monthly Net Yield</div><div class="kpi-value">AED 19,450</div><div class="kpi-sub">21.4% Annualized ROI</div></div>
+            <div class="card"><div class="section-label">Avg Utilization</div><div class="kpi-value">19.2 hrs/day</div><div class="kpi-sub">2-Shift Coverage Active</div></div>
+          </div>
+          <div class="card">
+            <div class="section-label">My Owned Luxury Vehicles (Reconciled Performance)</div>
+            <table class="data-table">
+              <thead><tr><th>Plate & Model</th><th>RTA Category</th><th>Monthly Gross</th><th>Verified OpEx</th><th>Net Investor Payout</th><th>Protection</th></tr></thead>
+              <tbody>
+                <tr><td><strong>DXB-L-4082</strong> • Lexus ES 300h</td><td>1-Standard Hybrid</td><td>AED 24,800</td><td>AED 18,120</td><td><strong style="color:var(--green-primary);">AED 6,680</strong></td><td><span class="badge badge-core">GPS + Ins. OK</span></td></tr>
+                <tr><td><strong>DXB-L-4109</strong> • Tesla Model Y</td><td>1-Standard EV</td><td>AED 26,150</td><td>AED 18,640</td><td><strong style="color:var(--green-primary);">AED 7,510</strong></td><td><span class="badge badge-core">GPS + Ins. OK</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       7. BANKING & EXTERNAL AUDIT — PHASE 3 READ-ONLY MODULE PREVIEW
+       ========================================================================== */
+    function renderBankingPhase3View() {
+      return `
+        <div class="app-header">
+          <div class="app-header-title">🏛️ Banking & External Audit Portal <span class="badge badge-phase3">Read-Only • Phase 3</span></div>
+          <button class="btn btn-outline btn-sm" onclick="showToast('Signed Tamper-Evident Audit Pack (PDF/CSV) Generated!')">🔒 Export Signed Audit Pack</button>
+        </div>
+        <div class="app-body">
+          <div class="card card-green">
+            <div class="section-label">Strict Read-Only Assurance Mode</div>
+            <div style="font-size:12px;">
+              Zero write/edit permissions. Every photo, GPS coordinate, odometer check, and revenue settlement carries immutable server timestamps and user attribution.
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="card"><div class="section-label">Debt-Service Coverage (DSCR)</div><div class="kpi-value">2.35x</div><div class="kpi-sub">Verified Cashflow vs. Loan EMI</div></div>
+            <div class="card card-green"><div class="section-label">Financed Collateral Status</div><div class="kpi-value">100% Active</div><div class="kpi-sub">RTA Permits + Comp. Insurance</div></div>
+            <div class="card"><div class="section-label">Unresolved Audit Flags</div><div class="kpi-value">0 Open</div><div class="kpi-sub">Full Photo & OBD Trail</div></div>
+          </div>
+          <div class="card">
+            <div class="section-label">Immutable Audit Trail Sample</div>
+            <table class="data-table">
+              <thead><tr><th>Timestamp (GST)</th><th>Event Type</th><th>Actor</th><th>Verification Proof</th></tr></thead>
+              <tbody>
+                <tr><td>2026-12-03 06:02:14</td><td>Shift Takeover Logged</td><td>CAP-1042 (Tariq)</td><td>Live Watermark Photo + FMC003 BLE ID</td></tr>
+                <tr><td>2026-12-03 06:05:09</td><td>+2 KM Variance Escalated</td><td>System Rule #OD-02</td><td>Auto-routed to Fleet Manager Queue</td></tr>
+                <tr><td>2026-12-02 23:45:00</td><td>Daily Revenue Reconciled</td><td>OPS-04 (Dubai Ops)</td><td>OCR Screenshot + Platform Statement Match</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // Initialize prototype on load
+    window.onload = function () {
+      selectRole('login');
+    };
+  </script>
+</body>
+</html>

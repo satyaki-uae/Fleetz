@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FleetGuard Dubai — Modular Multi-Role Figma Prototype</title>
+  <title>FleetGuard Dubai — Modular Multi-Role Figma Prototype v1.2</title>
   <style>
     /* ==========================================================================
        DESIGN TOKENS: ULTRA-LIGHT MoHRE-INSPIRED UAE FEDERAL PALETTE
@@ -17,6 +17,7 @@
       --bg-red-soft: #FDF2F2;
       --bg-amber-soft: #FFF8EB;
       --bg-blue-soft: #F0F5FC;
+      --bg-purple-soft: #F5F1FC;
 
       --gold-primary: #A88030;
       --gold-dark: #85631E;
@@ -34,6 +35,9 @@
 
       --blue-primary: #1D5FA7;
       --blue-border: #BFD6F2;
+
+      --purple-primary: #6941C6;
+      --purple-border: #D6BBFB;
 
       --text-primary: #262421;
       --text-secondary: #5C5852;
@@ -250,6 +254,18 @@
       border: 1px solid var(--blue-border);
     }
 
+    .badge-red {
+      background: var(--bg-red-soft);
+      color: var(--red-primary);
+      border: 1px solid var(--red-border);
+    }
+
+    .badge-purple {
+      background: var(--bg-purple-soft);
+      color: var(--purple-primary);
+      border: 1px solid var(--purple-border);
+    }
+
     .badge-device {
       background: #EFECE6;
       color: var(--text-secondary);
@@ -298,7 +314,6 @@
       max-width: 100%;
     }
 
-    /* 6"-7" Mobile Frame (396 x 780) */
     .device-shell.mode-mobile {
       width: 396px;
       min-height: 780px;
@@ -306,18 +321,16 @@
       border-width: 12px;
     }
 
-    /* 10" Tablet Frame (820 x 760) */
     .device-shell.mode-tablet {
-      width: 820px;
-      min-height: 760px;
+      width: 920px;
+      min-height: 780px;
       border-radius: 26px;
       border-width: 11px;
     }
 
-    /* 14" Laptop / Desktop Frame (1320 x 740) */
     .device-shell.mode-desktop {
       width: 1320px;
-      min-height: 740px;
+      min-height: 760px;
       border-radius: 16px;
       border-width: 8px;
     }
@@ -347,23 +360,24 @@
     .app-header {
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-hairline);
-      padding: 10px 12px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 20;
     }
 
     .app-header-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text-primary);
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .icon-btn {
@@ -413,70 +427,204 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .card-gold {
-      background: var(--bg-gold-soft);
-      border: 1px solid var(--gold-border);
+    .card-gold { background: var(--bg-gold-soft); border: 1px solid var(--gold-border); }
+    .card-green { background: var(--bg-green-soft); border: 1px solid var(--green-border); }
+    .card-red { background: var(--bg-red-soft); border: 1px solid var(--red-border); }
+    .card-amber { background: var(--bg-amber-soft); border: 1px solid var(--amber-border); }
+    .card-blue { background: var(--bg-blue-soft); border: 1px solid var(--blue-border); }
+
+    /* Interactive Drill-Down KPI Tiles */
+    .kpi-drill-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
     }
 
-    .card-green {
-      background: var(--bg-green-soft);
-      border: 1px solid var(--green-border);
+    .mode-tablet .kpi-drill-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .card-red {
-      background: var(--bg-red-soft);
-      border: 1px solid var(--red-border);
+    .mode-mobile .kpi-drill-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .card-amber {
-      background: var(--bg-amber-soft);
-      border: 1px solid var(--amber-border);
+    .kpi-tile {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: start;
+      position: relative;
     }
+
+    .kpi-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-primary);
+    }
+
+    .kpi-tile.selected {
+      box-shadow: 0 4px 14px rgba(38, 36, 33, 0.1);
+      border-width: 2px;
+    }
+
+    .kpi-tile.t-green { background: var(--bg-green-soft); border-color: var(--green-border); }
+    .kpi-tile.t-green.selected { border-color: var(--green-primary); }
+
+    .kpi-tile.t-slate { background: #F5F4F0; border-color: #D6D1C7; }
+    .kpi-tile.t-slate.selected { border-color: #5C5852; }
+
+    .kpi-tile.t-gold { background: var(--bg-gold-soft); border-color: var(--gold-border); }
+    .kpi-tile.t-gold.selected { border-color: var(--gold-primary); }
+
+    .kpi-tile.t-blue { background: var(--bg-blue-soft); border-color: var(--blue-border); }
+    .kpi-tile.t-blue.selected { border-color: var(--blue-primary); }
+
+    .kpi-tile.t-red { background: var(--bg-red-soft); border-color: var(--red-border); }
+    .kpi-tile.t-red.selected { border-color: var(--red-primary); }
+
+    .kpi-tile.t-amber { background: var(--bg-amber-soft); border-color: var(--amber-border); }
+    .kpi-tile.t-amber.selected { border-color: var(--amber-primary); }
 
     .section-label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.45px;
       color: var(--gold-dark);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 
     .mode-mobile .grid-3,
-    .mode-mobile .grid-4 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .mode-mobile .desktop-split {
-      grid-template-columns: 1fr !important;
-    }
-
-    .mode-tablet .grid-4 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .mode-mobile .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mode-mobile .desktop-split,
+    .mode-mobile .map-split-layout { grid-template-columns: 1fr !important; }
+    .mode-tablet .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .desktop-split {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
       gap: 14px;
+    }
+
+    /* Split-Screen Live Fleet Map Layout (Left Filter Sidebar + Right Google Map) */
+    .map-split-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .map-canvas-box {
+      background: #EAE6DC;
+      border: 1.5px solid var(--border-hairline);
+      border-radius: 12px;
+      position: relative;
+      min-height: 410px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Stylized Google Map Dubai Road Network SVG Background */
+    .gmap-svg-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .gmap-overlay-top {
+      position: relative;
+      z-index: 5;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .gmap-pill {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      pointer-events: auto;
+    }
+
+    .gmap-markers-layer {
+      position: relative;
+      z-index: 4;
+      flex: 1;
+      min-height: 290px;
+    }
+
+    .cab-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+
+    .cab-pin:hover, .cab-pin.focused {
+      transform: translate(-50%, -50%) scale(1.13);
+      z-index: 10;
+      outline: 2px solid #262421;
+    }
+
+    /* Color Index Grid at Bottom of Google Map */
+    .map-legend-bar {
+      position: relative;
+      z-index: 6;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border-hairline);
+      padding: 8px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .mode-mobile .map-legend-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.18);
     }
 
     .btn {
@@ -493,60 +641,26 @@
       transition: all 0.15s ease;
     }
 
-    .btn-gold {
-      background: var(--gold-primary);
-      color: #FFFFFF;
-    }
-
-    .btn-gold:hover {
-      background: var(--gold-dark);
-    }
-
-    .btn-green {
-      background: var(--green-primary);
-      color: #FFFFFF;
-    }
-
-    .btn-green:hover {
-      background: var(--green-dark);
-    }
-
-    .btn-amber {
-      background: #C96A12;
-      color: #FFFFFF;
-    }
-
-    .btn-red {
-      background: var(--red-primary);
-      color: #FFFFFF;
-    }
-
-    .btn-outline {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-hairline);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--gold-primary);
-      background: var(--bg-gold-soft);
-    }
-
-    .btn-sm {
-      padding: 6px 9px;
-      font-size: 11.5px;
-      border-radius: 8px;
-    }
+    .btn-gold { background: var(--gold-primary); color: #FFFFFF; }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-green { background: var(--green-primary); color: #FFFFFF; }
+    .btn-green:hover { background: var(--green-dark); }
+    .btn-amber { background: #C96A12; color: #FFFFFF; }
+    .btn-red { background: var(--red-primary); color: #FFFFFF; }
+    .btn-blue { background: var(--blue-primary); color: #FFFFFF; }
+    .btn-outline { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-hairline); }
+    .btn-outline:hover { border-color: var(--gold-primary); background: var(--bg-gold-soft); }
+    .btn-sm { padding: 6px 9px; font-size: 11.5px; border-radius: 8px; }
 
     .input-field, .select-field {
       width: 100%;
-      padding: 8px 10px;
+      padding: 7px 10px;
       border-radius: 9px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 12.5px;
-      margin-top: 4px;
+      font-size: 12px;
+      margin-top: 3px;
     }
 
     .input-label {
@@ -589,18 +703,13 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .pill-tabs-3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .pill-tabs-5 {
-      grid-template-columns: repeat(5, 1fr);
-    }
+    .pill-tabs-3 { grid-template-columns: repeat(3, 1fr); }
+    .pill-tabs-5 { grid-template-columns: repeat(5, 1fr); }
 
     .pill-tab {
       border: 1px solid transparent;
       background: transparent;
-      padding: 7px 4px;
+      padding: 7px 6px;
       border-radius: 8px;
       font-size: 11.5px;
       font-weight: 700;
@@ -620,14 +729,14 @@
     }
 
     .kpi-value {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--text-primary);
       margin-top: 2px;
     }
 
     .kpi-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-secondary);
       margin-top: 2px;
     }
@@ -720,6 +829,59 @@
       font-size: 11.5px;
     }
 
+    /* In-App Messenger Drawer */
+    .messenger-modal {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 360px;
+      max-width: calc(100vw - 40px);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 16px;
+      box-shadow: var(--shadow-device);
+      z-index: 950;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .messenger-head {
+      background: var(--bg-gold-soft);
+      border-bottom: 1px solid var(--gold-border);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .messenger-body {
+      padding: 10px;
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-alabaster);
+    }
+
+    .chat-msg {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+    }
+
+    .chat-msg.outbound {
+      background: var(--bg-green-soft);
+      border-color: var(--green-border);
+      align-self: flex-end;
+    }
+
     .toast-banner {
       position: fixed;
       bottom: 20px;
@@ -751,13 +913,12 @@
       <div>
         <div class="brand-title">
           FleetGuard Dubai — Interactive Figma Prototype
-          <span class="badge badge-core">Modular v1.1</span>
+          <span class="badge badge-core">Modular v1.2</span>
         </div>
-        <div class="brand-sub">RTA-Approved Luxury Limousine Fleet Operating System • Phase 1 Basic Core + Phase 2/3 Expansion Previews</div>
+        <div class="brand-sub">RTA-Approved Luxury Limousine Fleet Operating System • Drill-Down Fleet Command & Split Google Map</div>
       </div>
     </div>
 
-    <!-- Interactive Display Mode Switcher -->
     <div class="device-switcher" role="group" aria-label="Display Viewport Switcher">
       <button class="device-btn active" id="btn-mode-auto" onclick="setViewportMode('auto')">
         ✨ Auto (Role Default)
@@ -766,15 +927,16 @@
         📱 6"–7" Mobile (396×780)
       </button>
       <button class="device-btn" id="btn-mode-tablet" onclick="setViewportMode('tablet')">
-        📟 10" Tablet (820×760)
+        📟 10" Tablet (920×780)
       </button>
       <button class="device-btn" id="btn-mode-desktop" onclick="setViewportMode('desktop')">
-        💻 14" Laptop (1320×740)
+        💻 14" Laptop (1320×760)
       </button>
     </div>
 
     <div class="presenter-meta">
-      <button class="btn btn-outline btn-sm" onclick="toggleHostHelp()">☁️ Hosting & Share Guide</button>
+      <button class="btn btn-green btn-sm" onclick="toggleMessenger()">💬 In-App Messenger (3)</button>
+      <button class="btn btn-outline btn-sm" onclick="toggleHostHelp()">☁️ Hosting Guide</button>
     </div>
   </header>
 
@@ -802,7 +964,7 @@
       <div class="role-tab-top"><span>2. Fleet Manager</span><span>🛰️</span></div>
       <div class="role-tab-badges">
         <span class="badge badge-core">Phase 1 Core</span>
-        <span class="badge badge-device">10" Tablet / Web</span>
+        <span class="badge badge-device">10" Tablet / 14" Web</span>
       </div>
     </button>
 
@@ -870,15 +1032,15 @@
       <div class="grid-3" style="font-size:12px; color:var(--text-secondary);">
         <div>
           <strong style="color:var(--text-primary);">1. GitHub Pages / Netlify / Vercel:</strong><br/>
-          Paste this complete HTML file into your `index.html` on GitHub Pages (or drag onto Netlify Drop) to get a public URL that opens directly on mobile, tablet, and laptop browsers.
+          Paste this complete HTML file into your `index.html` on GitHub Pages to get a public URL that opens directly on mobile, tablet, and laptop browsers.
         </div>
         <div>
           <strong style="color:var(--text-primary);">2. Google Cloud Storage Web Hosting:</strong><br/>
-          Upload as `index.html` in a public Google Cloud Storage bucket (`storage.googleapis.com/<bucket>/index.html`) inside your Google Cloud environment.
+          Upload as `index.html` in a public Google Cloud Storage bucket (`storage.googleapis.com/<bucket>/index.html`).
         </div>
         <div>
-          <strong style="color:var(--text-primary);">3. Google Drive + Local Demo:</strong><br/>
-          Store this file in Google Drive for version history and sharing; recipients can download and double-click to run offline in Chrome/Safari with full interactivity.
+          <strong style="color:var(--text-primary);">3. Google Drive + Offline Share:</strong><br/>
+          Store in Google Drive for version control and restricted sharing; recipients can download and open locally in Chrome/Safari.
         </div>
       </div>
     </div>
@@ -896,25 +1058,186 @@
     </div>
   </main>
 
+  <!-- ========================================================================
+       IN-APP CONTEXTUAL MESSENGER WIDGET (AUDIT-TRAIL THREADS)
+       ======================================================================== -->
+  <aside class="messenger-modal" id="messenger-modal">
+    <div class="messenger-head">
+      <span>💬 FleetGuard In-App Messenger (Audit Logged)</span>
+      <button class="btn btn-outline btn-sm" style="padding:2px 7px;" onclick="toggleMessenger()">✕</button>
+    </div>
+    <div style="padding:6px 10px; background:var(--bg-surface); border-bottom:1px solid var(--border-hairline); display:flex; gap:5px; overflow-x:auto;">
+      <span class="badge badge-red">#DXB-L-4082 +2KM Gap</span>
+      <span class="badge badge-core">#DXB-L-4094 Takeover</span>
+      <span class="badge badge-phase2">Compliance Alerts</span>
+    </div>
+    <div class="messenger-body" id="messenger-messages">
+      <div class="chat-msg">
+        <strong>System Alert • 05:57 AM</strong><br/>
+        +2 KM odometer variance detected on <strong>DXB-L-4082</strong> between Capt. Bilal Handover (48,214 KM) and Capt. Tariq Takeover (48,216 KM).
+      </div>
+      <div class="chat-msg">
+        <strong>Capt. Tariq (DXB-L-4082) • 06:01 AM</strong><br/>
+        Building security asked to shift the car from Basement B2 to Marina Gate 3 bay before handover. Live photo attached.
+      </div>
+      <div class="chat-msg outbound">
+        <strong>Fleet Manager • 06:04 AM</strong><br/>
+        Noted. Reviewing GPS trace & photo in Discrepancy Queue now.
+      </div>
+    </div>
+    <div style="padding:8px; background:var(--bg-surface); border-top:1px solid var(--border-hairline); display:flex; gap:6px;">
+      <input class="input-field" id="chat-input" style="margin:0;" type="text" placeholder="Reply to thread (or voice note)..." />
+      <button class="btn btn-green btn-sm" onclick="sendChatMsg()">Send</button>
+    </div>
+  </aside>
+
   <div class="toast-banner" id="toast-banner"></div>
 
   <script>
+    /* ==========================================================================
+       FLEET DATASET (POWERING DRILL-DOWNS & SPLIT-SCREEN GOOGLE MAP)
+       ========================================================================== */
+    const fleetCabsData = [
+      {
+        plate: 'DXB-L-4082',
+        model: 'Lexus ES 300h Hybrid',
+        captain: 'Tariq Al-Mansoori',
+        fleetState: 'active',          // 'active' | 'inactive' | 'takeover' | 'handover'
+        liveStatus: 'in_ride',         // 'in_ride' | 'waiting' | 'standby' | 'takeover_handover' | 'inactive'
+        statusLabel: 'In a Ride (Uber Black)',
+        standbyReason: '',
+        headingTowards: 'DIFC / Trade Centre',
+        expectedEndZone: 'Dubai Marina (18:00 Shift End)',
+        zone: 'Sheikh Zayed Rd',
+        speed: '68 km/h',
+        obdOdo: '48,342 KM',
+        hasDiscrepancy2Km: true,
+        discrepancyDetail: '+2 KM gap at 05:57 AM (48,214 → 48,216 KM)',
+        hasComplianceWatch: true,
+        complianceDetail: 'RTA Limousine Card due in 14 days',
+        mapX: 48, mapY: 44
+      },
+      {
+        plate: 'DXB-L-4109',
+        model: 'Tesla Model Y EV',
+        captain: 'Kamran Raza',
+        fleetState: 'active',
+        liveStatus: 'waiting',
+        statusLabel: 'Waiting for Ride',
+        standbyReason: '',
+        headingTowards: 'DXB Airport T3 Limo Staging',
+        expectedEndZone: 'Al Garhoud Depot (19:00 Shift End)',
+        zone: 'DXB Airport T3',
+        speed: '0 km/h (Ready)',
+        obdOdo: '31,890 KM',
+        hasDiscrepancy2Km: false,
+        discrepancyDetail: '0 KM Gap',
+        hasComplianceWatch: false,
+        complianceDetail: 'All Valid',
+        mapX: 74, mapY: 24
+      },
+      {
+        plate: 'DXB-L-4122',
+        model: 'Mercedes S500 Luxury',
+        captain: 'Sajid Mahmood',
+        fleetState: 'active',
+        liveStatus: 'standby',
+        statusLabel: 'Standby Mode (Meal / Rest Break)',
+        standbyReason: '45-min Meal & Prayer Break (ENOC Al Barsha)',
+        headingTowards: 'Palm Jumeirah / Atlantis',
+        expectedEndZone: 'Al Barsha Garage (20:00 Shift End)',
+        zone: 'Al Barsha South',
+        speed: '0 km/h (Standby)',
+        obdOdo: '22,410 KM',
+        hasDiscrepancy2Km: false,
+        discrepancyDetail: '0 KM Gap',
+        hasComplianceWatch: true,
+        complianceDetail: 'RTA Annual Passing due in 9 days',
+        mapX: 36, mapY: 64
+      },
+      {
+        plate: 'DXB-L-4094',
+        model: 'Lexus ES 300h Hybrid',
+        captain: 'Bilal Ahmed → Incoming: Imran K.',
+        fleetState: 'takeover',
+        liveStatus: 'takeover_handover',
+        statusLabel: 'Ready for Takeover',
+        standbyReason: '',
+        headingTowards: 'Stationary • Marina Walk Bay 3',
+        expectedEndZone: 'Dubai Marina Walk',
+        zone: 'Dubai Marina',
+        speed: '0 km/h (Parked)',
+        obdOdo: '64,120 KM',
+        hasDiscrepancy2Km: false,
+        discrepancyDetail: '0 KM Gap',
+        hasComplianceWatch: false,
+        complianceDetail: 'All Valid',
+        mapX: 20, mapY: 74
+      },
+      {
+        plate: 'DXB-L-4130',
+        model: 'GMC Yukon XL SUV',
+        captain: 'Faisal Khan (Shift Ending 17:30)',
+        fleetState: 'handover',
+        liveStatus: 'takeover_handover',
+        statusLabel: 'Ready for Handover',
+        standbyReason: '',
+        headingTowards: 'Downtown Blvd Handover Point',
+        expectedEndZone: 'Downtown Dubai (17:30 Handover)',
+        zone: 'Downtown Dubai',
+        speed: '24 km/h (En Route to Handover)',
+        obdOdo: '53,780 KM',
+        hasDiscrepancy2Km: true,
+        discrepancyDetail: '+3.4 KM post-shift drift yesterday (Pending Review)',
+        hasComplianceWatch: false,
+        complianceDetail: 'All Valid',
+        mapX: 56, mapY: 36
+      },
+      {
+        plate: 'DXB-L-4115',
+        model: 'Mercedes V-Class 250',
+        captain: 'Unassigned (Workshop)',
+        fleetState: 'inactive',
+        liveStatus: 'inactive',
+        statusLabel: 'Inactive (Scheduled Service / Garage)',
+        standbyReason: 'Brake pad & tyre replacement in Al Quoz',
+        headingTowards: 'Parked • Al Quoz Service Bay 4',
+        expectedEndZone: 'Al Quoz Garage',
+        zone: 'Al Quoz Industrial',
+        speed: '0 km/h (Off Shift)',
+        obdOdo: '79,505 KM',
+        hasDiscrepancy2Km: false,
+        discrepancyDetail: 'N/A',
+        hasComplianceWatch: true,
+        complianceDetail: 'Comprehensive Insurance renewal due in 11 days',
+        mapX: 44, mapY: 54
+      }
+    ];
+
+    const statusColorMap = {
+      in_ride:           { hex: '#1A7550', label: 'In a Ride (Active Trip)' },
+      waiting:           { hex: '#1D5FA7', label: 'Waiting for Ride' },
+      standby:           { hex: '#D9820B', label: 'Standby (Eat / Sleep / Rest)' },
+      takeover_handover: { hex: '#6941C6', label: 'Ready for Takeover / Handover' },
+      inactive:          { hex: '#6B675E', label: 'Inactive / Off-Shift / Garage' },
+      alert_2km:         { hex: '#B93030', label: '> 2 KM Discrepancy Alert' }
+    };
+
     /* ==========================================================================
        APPLICATION STATE & ROLE CONFIGURATION
        ========================================================================== */
     const state = {
       role: 'login',
-      viewportMode: 'auto', // 'auto' | 'mobile' | 'tablet' | 'desktop'
+      viewportMode: 'auto',
       lang: 'EN',
       // Captain Sub-State
-      captainScreen: 'home', // 'home' | 'duty' | 'self' | 'vehicle' | 'support' | 'settings'
-      dutyTab: 'schedule',   // 'schedule' | 'shift' | 'business' | 'expenses'
-      selfTab: 'basic',      // 'basic' | 'earnings' | 'km' | 'legal' | 'request'
-      vehicleTab: 'basic',   // 'basic' | 'compliance' | 'report'
-      shiftState: 'active',  // 'active' | 'takeover' | 'handover'
+      captainScreen: 'home',
+      dutyTab: 'schedule',
+      selfTab: 'basic',
+      vehicleTab: 'basic',
+      shiftState: 'active',
       discrepancyEscalated: false,
       ocrVerified: false,
-      // Business & Expenses interactive state
       bizUber: 420,
       bizBolt: 285,
       bizYango: 190,
@@ -927,7 +1250,13 @@
         { cat: 'Car Washing', station: 'Al Quoz Executive Wash', amt: 45, photo: true }
       ],
       expensePhotoAttached: false,
-      // Manager Sub-State
+      // Fleet Manager Enhanced State
+      managerDrillFilter: 'all',          // 'all' | 'active' | 'inactive' | 'takeover' | 'handover' | 'discrepancy2km' | 'compliance'
+      managerMainTab: 'live_map',         // 'live_map' | 'discrepancies'
+      mapStatusFilter: 'all',             // 'all' | 'in_ride' | 'waiting' | 'standby' | 'takeover_handover' | 'inactive'
+      mapHeadingFilter: 'all',            // 'all' | 'DIFC' | 'Airport' | 'Downtown' | 'Marina' | 'Palm'
+      mapSearchQuery: '',
+      selectedMapCab: 'DXB-L-4082',
       managerDiscrepancyResolved: false,
       // Ops Sub-State
       selectedRtaCategory: 'Hybrid',
@@ -948,10 +1277,10 @@
         recommendedLabel: '6"–7" Mobile (Primary Field Device)'
       },
       manager: {
-        title: '2. Fleet Manager — Command & Telemetry',
-        module: 'Phase 1: Basic Core (Active) — Teltonika FMC003, 2 KM Discrepancies & Compliance Watchtower',
-        recommended: 'tablet',
-        recommendedLabel: '10" Tablet / Web'
+        title: '2. Fleet Manager — Drill-Down Command & Split Google Map',
+        module: 'Phase 1: Basic Core (Active) — 6 Drill-Down KPIs, Discrepancy Queue & Live Google Map',
+        recommended: 'desktop',
+        recommendedLabel: '14" Laptop / 10" Tablet'
       },
       ops: {
         title: '4. Business Operations — Roster, RTA Master & Reconciliation',
@@ -967,7 +1296,7 @@
       },
       finance: {
         title: '5. Finance & Accounting — Modular Expansion Preview',
-        module: 'Phase 3 Expansion Module (Excluded from Basic Core) — Cab P&L, Tip Segregation & ERP/E-Invoicing',
+        module: 'Phase 3 Expansion Module — Cab P&L, Tip Segregation & ERP/E-Invoicing',
         recommended: 'desktop',
         recommendedLabel: '14" Laptop / Desktop'
       },
@@ -1012,12 +1341,10 @@
         notif1Desc: 'Outgoing Capt. Bilal logged Handover at Dubai Marina Walk (Odo: 48,214 KM). Verify photo + BLE proximity.',
         notif2Title: '⚠️ Daily Compliance Reminder (Driver + Manager + Ops)',
         notif2Desc: 'RTA Limousine Card renewal due in 14 days. Daily alerts active until renewed.',
-        // Duty Tabs
         tabSchedule: '📅 Schedule',
         tabShift: "🔄 SHIFT-'A'",
         tabBusiness: '💰 Business',
         tabExpenses: '🧾 Expenses',
-        // Schedule
         rosterHeader: 'Roster & Allocated Shift Hours',
         startDate: 'Start Date',
         endDate: 'End Date',
@@ -1028,7 +1355,6 @@
         offDay: 'Off-Day',
         exportPdf: '📄 Export PDF',
         reqOffDay: '🗓️ Request Off-Day / Holiday',
-        // Shift
         shiftHeader: 'Dynamic Shift Actions (Color-Coded by Cashflow)',
         startShift: '▶ Start Shift',
         shiftTakeover: '🔄 Shift Takeover',
@@ -1037,7 +1363,6 @@
         captureOdo: '📷 Capture Fresh Odo Photo',
         simGap: '⚠️ Simulate +2 KM Gap',
         activeShiftSummary: 'Current Active Shift: SHIFT-A — Login: 06:02 AM • Start Odo: 48,214 KM • Live FMC003 Odo: 48,342 KM (+128 KM)',
-        // Business + Miscellaneous
         bizHeader: 'Daily App Business Entry + OCR Verification',
         uberLbl: 'Uber (AED)',
         boltLbl: 'Bolt (AED)',
@@ -1054,7 +1379,6 @@
         miscNotePh: 'e.g., Direct hotel guest or family outing',
         addMiscBtn: '+ Add Miscellaneous Entry',
         loggedMiscTitle: 'Logged Miscellaneous Entries',
-        // Expenses
         expHeader: 'Shift & Cab Expenses (Fuel, Servicing, Maintenance, Wash)',
         expCatLbl: 'Expense Category',
         expCats: ['Fuel', 'Servicing', 'Maintenance', 'Car Washing', 'EV Charging', 'Salik / Toll', 'Parking / Tyre'],
@@ -1064,7 +1388,6 @@
         snapExpPhoto: '📷 Snap Receipt / Condition Photo',
         addExpBtn: '+ Add Expense to Duty',
         loggedExpTitle: 'Logged Duty Expenses',
-        // Self, Vehicle, Support, Settings
         selfBasic: 'Basic',
         selfEarnings: 'Earnings',
         selfKm: 'KM',
@@ -1535,7 +1858,7 @@
     };
 
     /* ==========================================================================
-       CORE NAVIGATION & VIEWPORT CONTROLLERS
+       CORE NAVIGATION, MESSENGER & VIEWPORT CONTROLLERS
        ========================================================================== */
     function showToast(msg) {
       const el = document.getElementById('toast-banner');
@@ -1548,6 +1871,23 @@
     function toggleHostHelp() {
       const box = document.getElementById('hosting-help-box');
       box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function toggleMessenger() {
+      const m = document.getElementById('messenger-modal');
+      m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function sendChatMsg() {
+      const inp = document.getElementById('chat-input');
+      if (!inp || !inp.value.trim()) return;
+      const body = document.getElementById('messenger-messages');
+      const div = document.createElement('div');
+      div.className = 'chat-msg outbound';
+      div.innerHTML = `<strong>You • Just now</strong><br/>${inp.value.trim()}`;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+      inp.value = '';
     }
 
     function setViewportMode(mode) {
@@ -1566,8 +1906,8 @@
 
       const notchMap = {
         mobile: '6.1"–6.7" Smartphone Frame (396×780)',
-        tablet: '10.2" Tablet Frame (820×760)',
-        desktop: '14" Laptop / Desktop Frame (1320×740)'
+        tablet: '10.2" Tablet Frame (920×780)',
+        desktop: '14" Laptop / Desktop Frame (1320×760)'
       };
       document.getElementById('notch-device-tag').textContent = notchMap[effective];
 
@@ -1699,6 +2039,7 @@
             <div style="font-size:10.5px; color:var(--green-primary); font-weight:700;">● ${t.bleConnected}</div>
           </div>
           <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+            <button class="icon-btn" onclick="toggleMessenger()" title="In-App Messenger">💬</button>
             <button class="icon-btn" onclick="state.captainScreen='home'; showToast('2 Active Alerts: Shift Takeover & RTA Permit Check');" title="Notifications">
               <span style="color:#D9820B;">🔔</span><span class="notif-dot">2</span>
             </button>
@@ -1726,7 +2067,6 @@
             <span class="badge badge-core">${t.onDuty}</span>
           </div>
 
-          <!-- 4 Clean Primary Home Buttons -->
           <div class="captain-4-grid">
             <div class="captain-tile" onclick="state.captainScreen='duty'; renderApp();">
               <div class="captain-tile-icon">📋</div>
@@ -1752,7 +2092,6 @@
 
           <div class="divider-line"></div>
 
-          <!-- Yellow Bell Icon + Scrollable Notifications -->
           <div class="card">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
               <div style="font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:6px;">
@@ -1941,7 +2280,6 @@
           </div>
         `;
       } else {
-        // BUSINESS TAB (includes Miscellaneous Business / Usage section)
         const miscRows = state.miscEntries.map(m => `
           <div class="entry-row">
             <div>
@@ -1975,7 +2313,6 @@
               </div>
             ` : ''}
 
-            <!-- MISCELLANEOUS SUB-SECTION INSIDE BUSINESS -->
             <div class="misc-section">
               <div class="section-label">${t.miscHeader}</div>
               <div class="grid-2" style="gap:8px;">
@@ -2201,71 +2538,343 @@
     }
 
     /* ==========================================================================
-       2. FLEET MANAGER — PHASE 1 BASIC CORE (10" TABLET / WEB)
+       2. FLEET MANAGER — 6 DRILL-DOWN KPIS + SEPARATE TABS (MAP & DISCREPANCIES)
        ========================================================================== */
     function renderManagerView() {
+      const activeCount = fleetCabsData.filter(c => c.fleetState === 'active').length;
+      const inactiveCount = fleetCabsData.filter(c => c.fleetState === 'inactive').length;
+      const takeoverCount = fleetCabsData.filter(c => c.fleetState === 'takeover').length;
+      const handoverCount = fleetCabsData.filter(c => c.fleetState === 'handover').length;
+      const disc2KmCount = fleetCabsData.filter(c => c.hasDiscrepancy2Km).length;
+      const compWatchCount = fleetCabsData.filter(c => c.hasComplianceWatch).length;
+
+      // Apply drill-down filter if selected
+      let drillTitle = 'All Fleet Cabs';
+      let drillList = fleetCabsData;
+      if (state.managerDrillFilter === 'active') {
+        drillTitle = 'Active on Shift Cabs';
+        drillList = fleetCabsData.filter(c => c.fleetState === 'active');
+      } else if (state.managerDrillFilter === 'inactive') {
+        drillTitle = 'Inactive / Off-Shift / Garage Cabs';
+        drillList = fleetCabsData.filter(c => c.fleetState === 'inactive');
+      } else if (state.managerDrillFilter === 'takeover') {
+        drillTitle = 'Ready for Takeover Cabs';
+        drillList = fleetCabsData.filter(c => c.fleetState === 'takeover');
+      } else if (state.managerDrillFilter === 'handover') {
+        drillTitle = 'Ready for Handover Cabs';
+        drillList = fleetCabsData.filter(c => c.fleetState === 'handover');
+      } else if (state.managerDrillFilter === 'discrepancy2km') {
+        drillTitle = 'Positioning / Distance Discrepancies (> 2 KM)';
+        drillList = fleetCabsData.filter(c => c.hasDiscrepancy2Km);
+      } else if (state.managerDrillFilter === 'compliance') {
+        drillTitle = 'Compliance Watch (Daily 3-Way Alerts)';
+        drillList = fleetCabsData.filter(c => c.hasComplianceWatch);
+      }
+
+      // Apply Live Map Left-Panel Narrowing Filters
+      const mapFilteredCabs = fleetCabsData.filter(c => {
+        if (state.managerDrillFilter !== 'all') {
+          if (state.managerDrillFilter === 'discrepancy2km' && !c.hasDiscrepancy2Km) return false;
+          if (state.managerDrillFilter === 'compliance' && !c.hasComplianceWatch) return false;
+          if (['active', 'inactive', 'takeover', 'handover'].includes(state.managerDrillFilter) && c.fleetState !== state.managerDrillFilter) return false;
+        }
+        if (state.mapStatusFilter !== 'all' && c.liveStatus !== state.mapStatusFilter) return false;
+        if (state.mapHeadingFilter !== 'all') {
+          const hay = (c.headingTowards + ' ' + c.expectedEndZone + ' ' + c.zone).toLowerCase();
+          if (!hay.includes(state.mapHeadingFilter.toLowerCase())) return false;
+        }
+        if (state.mapSearchQuery.trim() !== '') {
+          const q = state.mapSearchQuery.trim().toLowerCase();
+          const hay = (c.plate + ' ' + c.captain + ' ' + c.model).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const focusedCab = fleetCabsData.find(c => c.plate === state.selectedMapCab) || mapFilteredCabs[0] || fleetCabsData[0];
+
       return `
         <div class="app-header">
-          <div class="app-header-title">🛰️ Fleet Manager — Command & Telemetry <span class="badge badge-core">Phase 1 Basic Core</span></div>
-          <div style="display:flex; gap:6px;">
+          <div class="app-header-title">
+            🛰️ Fleet Manager — Command & Telemetry
+            <span class="badge badge-core">Phase 1 Core</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-green btn-sm" onclick="toggleMessenger()">💬 Message Captain</button>
             <button class="btn btn-outline btn-sm" onclick="showToast('30-Day Rolling GPS Breadcrumbs exported as KML & GeoJSON!')">📥 Export 30d KML/GeoJSON</button>
           </div>
         </div>
 
         <div class="app-body">
-          <div class="grid-4">
-            <div class="card card-green"><div class="section-label">Active on Shift</div><div class="kpi-value">42 Cabs</div><div class="kpi-sub">Teltonika FMC003 Online</div></div>
-            <div class="card card-gold"><div class="section-label">Ready for Takeover</div><div class="kpi-value">6 Cabs</div><div class="kpi-sub">BLE Proximity Armed</div></div>
-            <div class="card card-red"><div class="section-label">2 KM Discrepancies</div><div class="kpi-value">${state.managerDiscrepancyResolved ? '0 Open' : '1 Alert'}</div><div class="kpi-sub">Odometer Gap Escalation</div></div>
-            <div class="card card-amber"><div class="section-label">Compliance Watch</div><div class="kpi-value">3 Due</div><div class="kpi-sub">Daily 3-Way Alerts Active</div></div>
+          <!-- 6 DRILL-DOWNABLE FLEET KPI CARDS -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <div class="section-label" style="margin:0;">Click Any KPI Card to Drill Down Into Specific Cabs</div>
+              ${state.managerDrillFilter !== 'all' ? `<button class="btn btn-outline btn-sm" onclick="state.managerDrillFilter='all'; renderApp();">Show All (${fleetCabsData.length}) ✕</button>` : ''}
+            </div>
+            <div class="kpi-drill-grid">
+              <div class="kpi-tile t-green ${state.managerDrillFilter==='active'?'selected':''}" onclick="state.managerDrillFilter=(state.managerDrillFilter==='active'?'all':'active'); renderApp();">
+                <div class="section-label" style="color:var(--green-dark);">Active on Shift</div>
+                <div class="kpi-value">${activeCount} Cabs</div>
+                <div class="kpi-sub">Tap to drill down →</div>
+              </div>
+
+              <div class="kpi-tile t-slate ${state.managerDrillFilter==='inactive'?'selected':''}" onclick="state.managerDrillFilter=(state.managerDrillFilter==='inactive'?'all':'inactive'); renderApp();">
+                <div class="section-label" style="color:var(--text-secondary);">Inactive / Garage</div>
+                <div class="kpi-value">${inactiveCount} Cab</div>
+                <div class="kpi-sub">Off-shift / workshop →</div>
+              </div>
+
+              <div class="kpi-tile t-gold ${state.managerDrillFilter==='takeover'?'selected':''}" onclick="state.managerDrillFilter=(state.managerDrillFilter==='takeover'?'all':'takeover'); renderApp();">
+                <div class="section-label">Ready for Takeover</div>
+                <div class="kpi-value">${takeoverCount} Cab</div>
+                <div class="kpi-sub">BLE proximity armed →</div>
+              </div>
+
+              <div class="kpi-tile t-blue ${state.managerDrillFilter==='handover'?'selected':''}" onclick="state.managerDrillFilter=(state.managerDrillFilter==='handover'?'all':'handover'); renderApp();">
+                <div class="section-label" style="color:var(--blue-primary);">Ready for Handover</div>
+                <div class="kpi-value">${handoverCount} Cab</div>
+                <div class="kpi-sub">Shift transfer due →</div>
+              </div>
+
+              <div class="kpi-tile t-red ${state.managerDrillFilter==='discrepancy2km'?'selected':''}" onclick="state.managerDrillFilter=(state.managerDrillFilter==='discrepancy2km'?'all':'discrepancy2km'); renderApp();">
+                <div class="section-label" style="color:var(--red-primary);">Discrepancy &gt; 2 KM</div>
+                <div class="kpi-value">${disc2KmCount} Cabs</div>
+                <div class="kpi-sub">Odo / GPS variance →</div>
+              </div>
+
+              <div class="kpi-tile t-amber ${state.managerDrillFilter==='compliance'?'selected':''}" onclick="state.managerDrillFilter=(state.managerDrillFilter==='compliance'?'all':'compliance'); renderApp();">
+                <div class="section-label" style="color:var(--amber-primary);">Compliance Watch</div>
+                <div class="kpi-value">${compWatchCount} Cabs</div>
+                <div class="kpi-sub">Daily 3-way alerts →</div>
+              </div>
+            </div>
           </div>
 
-          <div class="desktop-split">
+          <!-- DRILL-DOWN DETAIL DRAWER (SHOWN WHEN ANY KPI CARD IS CLICKED) -->
+          ${state.managerDrillFilter !== 'all' ? `
+            <div class="card card-gold">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <div class="section-label" style="margin:0;">🔍 Drill-Down View: ${drillTitle} (${drillList.length})</div>
+                <button class="btn btn-outline btn-sm" onclick="state.managerDrillFilter='all'; renderApp();">Close Drill-Down ✕</button>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Cab Plate & Model</th>
+                    <th>Captain</th>
+                    <th>Live State & Heading</th>
+                    <th>OBD Odo</th>
+                    <th>Alert / Compliance Note</th>
+                    <th>Map Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${drillList.map(c => `
+                    <tr>
+                      <td><strong>${c.plate}</strong><br/><span style="font-size:10.5px; color:var(--text-secondary);">${c.model}</span></td>
+                      <td>${c.captain}</td>
+                      <td><strong>${c.statusLabel}</strong><br/><span style="font-size:10.5px; color:var(--text-secondary);">Heading: ${c.headingTowards}</span></td>
+                      <td>${c.obdOdo}</td>
+                      <td style="font-size:11px;">${c.hasDiscrepancy2Km ? '🚨 ' + c.discrepancyDetail : c.hasComplianceWatch ? '⚠️ ' + c.complianceDetail : '✅ Normal'}</td>
+                      <td>
+                        <button class="btn btn-green btn-sm" onclick="state.managerMainTab='live_map'; state.selectedMapCab='${c.plate}'; renderApp();">
+                          📍 Locate on Map
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : ''}
+
+          <!-- SEPARATE FLEET MANAGER TABS: 1) LIVE GOOGLE MAP COMMAND vs 2) HANDOVER DISCREPANCY & UNASSIGNED MOVEMENT -->
+          <div class="pill-tabs pill-tabs-3">
+            <button class="pill-tab ${state.managerMainTab==='live_map'?'active':''}" onclick="state.managerMainTab='live_map'; renderApp();">
+              🗺️ Live Fleet Command Map (Google Map)
+            </button>
+            <button class="pill-tab ${state.managerMainTab==='discrepancies'?'active':''}" onclick="state.managerMainTab='discrepancies'; renderApp();">
+              🚨 Handover Discrepancy & Unassigned Movement (${disc2KmCount})
+            </button>
+            <button class="pill-tab ${state.managerMainTab==='health'?'active':''}" onclick="state.managerMainTab='health'; renderApp();">
+              🔧 OBD-II Health, Tyres & Compliance Watch
+            </button>
+          </div>
+
+          ${state.managerMainTab === 'live_map' ? `
+            <!-- SPLIT-SCREEN GOOGLE MAP: LEFT NARROW-DOWN FILTER PANEL + RIGHT GOOGLE MAP + BOTTOM COLOR INDEX -->
+            <div class="map-split-layout">
+              <!-- LEFT PANEL: MULTI-CRITERIA CAB FILTER & SELECTION LIST -->
+              <div class="card" style="display:flex; flex-direction:column; gap:8px;">
+                <div class="section-label" style="margin:0;">Narrow Down & Select Cabs</div>
+
+                <div>
+                  <label class="input-label">Search Plate / Captain</label>
+                  <input class="input-field" type="text" value="${state.mapSearchQuery}" placeholder="e.g. DXB-L-4082 or Tariq" oninput="state.mapSearchQuery=this.value; renderApp();" />
+                </div>
+
+                <div>
+                  <label class="input-label">Cab Operational / Driver State</label>
+                  <select class="select-field" onchange="state.mapStatusFilter=this.value; renderApp();">
+                    <option value="all" ${state.mapStatusFilter==='all'?'selected':''}>All States (${fleetCabsData.length})</option>
+                    <option value="in_ride" ${state.mapStatusFilter==='in_ride'?'selected':''}>🟢 In a Ride (Active Trip)</option>
+                    <option value="waiting" ${state.mapStatusFilter==='waiting'?'selected':''}>🔵 Waiting for Ride</option>
+                    <option value="standby" ${state.mapStatusFilter==='standby'?'selected':''}>🟠 Standby Mode (Eat / Sleep / Break)</option>
+                    <option value="takeover_handover" ${state.mapStatusFilter==='takeover_handover'?'selected':''}>🟣 Ready for Takeover / Handover</option>
+                    <option value="inactive" ${state.mapStatusFilter==='inactive'?'selected':''}>⚫ Inactive / Off-Shift / Garage</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="input-label">Heading Towards / Expected Shift End</label>
+                  <select class="select-field" onchange="state.mapHeadingFilter=this.value; renderApp();">
+                    <option value="all" ${state.mapHeadingFilter==='all'?'selected':''}>All Destinations / Shift Ends</option>
+                    <option value="DIFC" ${state.mapHeadingFilter==='DIFC'?'selected':''}>Heading: DIFC / Trade Centre</option>
+                    <option value="Airport" ${state.mapHeadingFilter==='Airport'?'selected':''}>Heading: DXB Airport T3</option>
+                    <option value="Palm" ${state.mapHeadingFilter==='Palm'?'selected':''}>Heading: Palm Jumeirah</option>
+                    <option value="Marina" ${state.mapHeadingFilter==='Marina'?'selected':''}>Shift End: Dubai Marina</option>
+                    <option value="Downtown" ${state.mapHeadingFilter==='Downtown'?'selected':''}>Shift End: Downtown Handover</option>
+                  </select>
+                </div>
+
+                <div class="section-label" style="margin-top:4px; margin-bottom:0;">Filtered Cabs (${mapFilteredCabs.length}) — Click to Focus</div>
+                <div style="max-height:230px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;">
+                  ${mapFilteredCabs.map(c => {
+                    const col = c.hasDiscrepancy2Km ? statusColorMap.alert_2km.hex : (statusColorMap[c.liveStatus] || statusColorMap.in_ride).hex;
+                    const isSel = focusedCab && focusedCab.plate === c.plate;
+                    return `
+                      <div onclick="state.selectedMapCab='${c.plate}'; renderApp();"
+                           style="padding:8px 9px; border-radius:9px; border:${isSel ? '2px solid #262421' : '1px solid var(--border-hairline)'}; background:${isSel ? 'var(--bg-gold-soft)' : 'var(--bg-alabaster)'}; cursor:pointer; font-size:11.5px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                          <strong>${c.plate}</strong>
+                          <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${col};"></span>
+                        </div>
+                        <div style="color:var(--text-secondary); font-size:10.5px;">${c.captain}</div>
+                        <div style="color:var(--text-primary); font-weight:600; font-size:10.5px; margin-top:2px;">→ ${c.headingTowards}</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- RIGHT PANEL: INTERACTIVE GOOGLE MAP + BOTTOM COLOR LEGEND INDEX -->
+              <div class="map-canvas-box">
+                <!-- Stylized Dubai Google Map Vector Layer -->
+                <svg class="gmap-svg-bg" viewBox="0 0 800 450" preserveAspectRatio="none">
+                  <rect width="800" height="450" fill="#EFECE4" />
+                  <!-- Arabian Gulf Coastline -->
+                  <path d="M0,0 L260,0 L190,180 L130,310 L70,450 L0,450 Z" fill="#D4E6F6" />
+                  <!-- Dubai Creek -->
+                  <path d="M510,0 Q545,95 585,150 T640,240" fill="none" stroke="#D4E6F6" stroke-width="18" />
+                  <!-- Major Highways (Sheikh Zayed Rd E11, Al Khail Rd E44) -->
+                  <path d="M120,440 L370,220 L530,70" fill="none" stroke="#F8D58B" stroke-width="8" />
+                  <path d="M220,445 L460,255 L650,95" fill="none" stroke="#FFFFFF" stroke-width="5" />
+                  <path d="M170,330 L680,290" fill="none" stroke="#FFFFFF" stroke-width="4" />
+                  <!-- Zone Labels -->
+                  <text x="580" y="95" font-size="12" font-weight="700" fill="#7C776E">DXB Airport T1/T3</text>
+                  <text x="415" y="165" font-size="12" font-weight="700" fill="#7C776E">Downtown / DIFC</text>
+                  <text x="320" y="255" font-size="12" font-weight="700" fill="#7C776E">Al Quoz / Business Bay</text>
+                  <text x="245" y="315" font-size="12" font-weight="700" fill="#7C776E">Al Barsha</text>
+                  <text x="125" y="365" font-size="12" font-weight="700" fill="#7C776E">Dubai Marina</text>
+                </svg>
+
+                <!-- Top Map Overlay Controls -->
+                <div class="gmap-overlay-top">
+                  <span class="gmap-pill">🗺️ Google Maps Live Fleet View • Dubai, UAE</span>
+                  <span class="gmap-pill" style="color:var(--green-dark);">● Teltonika FMC003 Live Stream</span>
+                </div>
+
+                <!-- Dynamic Cab Pins on Google Map -->
+                <div class="gmap-markers-layer">
+                  ${mapFilteredCabs.map(c => {
+                    const col = c.hasDiscrepancy2Km ? statusColorMap.alert_2km.hex : (statusColorMap[c.liveStatus] || statusColorMap.in_ride).hex;
+                    const isFocused = focusedCab && focusedCab.plate === c.plate;
+                    return `
+                      <button type="button"
+                        class="cab-pin ${isFocused ? 'focused' : ''}"
+                        style="left:${c.mapX}%; top:${c.mapY}%; background:${col};"
+                        onclick="state.selectedMapCab='${c.plate}'; renderApp();">
+                        🚖 ${c.plate}
+                      </button>
+                    `;
+                  }).join('')}
+
+                  <!-- Selected Cab Telemetry Popover Card -->
+                  ${focusedCab ? `
+                    <div style="position:absolute; right:12px; bottom:12px; width:295px; max-width:calc(100% - 24px); background:rgba(255,255,255,0.97); border:1.5px solid var(--gold-primary); border-radius:12px; padding:10px 12px; box-shadow:var(--shadow-md); font-size:11.5px;">
+                      <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <strong style="font-size:13px;">${focusedCab.plate} • ${focusedCab.model}</strong>
+                        <button class="btn btn-green btn-sm" style="padding:3px 8px; font-size:10.5px;" onclick="toggleMessenger()">💬 Chat</button>
+                      </div>
+                      <div style="margin-top:4px; line-height:1.55; color:var(--text-secondary);">
+                        <strong>Captain:</strong> ${focusedCab.captain}<br/>
+                        <strong>Current State:</strong> <span style="color:var(--text-primary); font-weight:700;">${focusedCab.statusLabel}</span><br/>
+                        ${focusedCab.standbyReason ? `<strong>Standby Note:</strong> ${focusedCab.standbyReason}<br/>` : ''}
+                        <strong>Heading Towards:</strong> ${focusedCab.headingTowards}<br/>
+                        <strong>Expected Shift End:</strong> ${focusedCab.expectedEndZone}<br/>
+                        <strong>Speed / Odo:</strong> ${focusedCab.speed} • ${focusedCab.obdOdo}
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- BOTTOM COLOR GRID INDEX FOR GOOGLE MAP -->
+                <div class="map-legend-bar" aria-label="Map Color Legend Index">
+                  <div class="legend-item"><span class="legend-dot" style="background:${statusColorMap.in_ride.hex};"></span> ${statusColorMap.in_ride.label}</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:${statusColorMap.waiting.hex};"></span> ${statusColorMap.waiting.label}</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:${statusColorMap.standby.hex};"></span> ${statusColorMap.standby.label}</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:${statusColorMap.takeover_handover.hex};"></span> ${statusColorMap.takeover_handover.label}</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:${statusColorMap.inactive.hex};"></span> ${statusColorMap.inactive.label}</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:${statusColorMap.alert_2km.hex};"></span> ${statusColorMap.alert_2km.label}</div>
+                </div>
+              </div>
+            </div>
+          ` : state.managerMainTab === 'discrepancies' ? `
+            <!-- DEDICATED TAB: HANDOVER DISCREPANCY & UNASSIGNED MOVEMENT -->
             <div class="card">
-              <div class="section-label">🚨 Handover Discrepancy & Unassigned Movement Queue</div>
+              <div class="section-label">🚨 Handover Discrepancy (&gt; 2 KM) & Unassigned Vehicle Movement Queue</div>
               ${!state.managerDiscrepancyResolved ? `
                 <div class="card card-red" style="margin-bottom:10px;">
-                  <div style="font-size:13px; font-weight:800; color:var(--red-primary);">Cab #DXB-L-4082 • +2 KM Odometer Gap Between Shifts</div>
+                  <div style="font-size:13px; font-weight:800; color:var(--red-primary);">1. Cab #DXB-L-4082 • +2 KM Odometer Gap Between Shifts</div>
                   <div style="font-size:12px; color:var(--text-secondary); margin:4px 0;">
                     Handover Odo (Capt. Bilal): <strong>48,214 KM</strong> → Takeover Odo (Capt. Tariq): <strong>48,216 KM</strong><br/>
                     Teltonika FMC003 Ignition Event detected at 05:57 AM without active BLE shift token.
                   </div>
-                  <div style="display:flex; gap:8px; margin-top:8px;">
+                  <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
                     <button class="btn btn-green btn-sm" onclick="state.managerDiscrepancyResolved=true; renderApp(); showToast('Approved as authorized parking relocation!');">✓ Approve Relocation</button>
                     <button class="btn btn-red btn-sm" onclick="state.managerDiscrepancyResolved=true; renderApp(); showToast('Flagged as unauthorized movement & logged to HR/Ops!');">⚠️ Flag Unauthorized Use</button>
+                    <button class="btn btn-outline btn-sm" onclick="toggleMessenger()">💬 Open Chat Thread</button>
                   </div>
                 </div>
               ` : `
-                <div class="card card-green" style="font-size:12px;">
-                  ✅ All handover odometer variances reviewed and logged with audit timestamps.
+                <div class="card card-green" style="font-size:12px; margin-bottom:10px;">
+                  ✅ DXB-L-4082 +2 KM handover variance resolved and logged with audit timestamp.
                 </div>
               `}
 
-              <div class="section-label" style="margin-top:12px;">OBD-II Health, Tyre & Body Condition Checks</div>
+              <div class="card card-amber">
+                <div style="font-size:13px; font-weight:800; color:var(--amber-primary);">2. Cab #DXB-L-4130 • +3.4 KM Post-Handover Drift</div>
+                <div style="font-size:12px; color:var(--text-secondary); margin:4px 0;">
+                  Vehicle moved 3.4 KM after scheduled handover window in Downtown Dubai without active shift assignment.
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="state.managerMainTab='live_map'; state.selectedMapCab='DXB-L-4130'; renderApp();">🗺️ Inspect Route on Google Map</button>
+              </div>
+            </div>
+          ` : `
+            <!-- DEDICATED TAB: OBD-II HEALTH, TYRE CONDITION & COMPLIANCE WATCH -->
+            <div class="card">
+              <div class="section-label">Teltonika FMC003 OBD-II Diagnostics, Tyre Condition & Compliance Watch</div>
               <table class="data-table">
-                <thead><tr><th>Cab</th><th>Model</th><th>OBD Status</th><th>Tyre / Body Check</th></tr></thead>
+                <thead><tr><th>Cab</th><th>Model</th><th>OBD Status</th><th>Tyre / Body Check</th><th>Compliance Status</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>DXB-L-4082</strong></td><td>Lexus ES 300h</td><td><span class="badge badge-core">No DTCs • 12.6V</span></td><td>Verified Today 06:00</td></tr>
-                  <tr><td><strong>DXB-L-4109</strong></td><td>Tesla Model Y</td><td><span class="badge badge-core">SoC 81% • CAN OK</span></td><td>Verified Yesterday</td></tr>
-                  <tr><td><strong>DXB-L-4115</strong></td><td>GMC Yukon SLE</td><td><span class="badge badge-phase2">P0420 Sensor</span></td><td>Workshop Slot 14:00</td></tr>
+                  <tr><td><strong>DXB-L-4082</strong></td><td>Lexus ES 300h</td><td><span class="badge badge-core">No DTCs • 12.6V</span></td><td>Verified Today 06:00</td><td><span class="badge badge-phase2">RTA Card due 14d</span></td></tr>
+                  <tr><td><strong>DXB-L-4122</strong></td><td>Mercedes S500</td><td><span class="badge badge-core">No DTCs • 12.8V</span></td><td>Verified Yesterday</td><td><span class="badge badge-phase2">RTA Passing due 9d</span></td></tr>
+                  <tr><td><strong>DXB-L-4115</strong></td><td>Mercedes V-Class</td><td><span class="badge badge-phase2">Brake Service</span></td><td>Al Quoz Bay 4</td><td><span class="badge badge-red">Insurance due 11d</span></td></tr>
                 </tbody>
               </table>
             </div>
-
-            <div class="card">
-              <div class="section-label">Live Fleet Command Map (Dubai Zones)</div>
-              <div style="background:#EAE6DC; border:1px solid var(--border-hairline); border-radius:12px; padding:14px; min-height:220px; display:flex; flex-direction:column; justify-content:space-between;">
-                <div style="font-size:12px; font-weight:700;">🗺️ Live GPS + 30-Day Rolling Breadcrumbs</div>
-                <div style="font-size:11.5px; color:var(--text-secondary); line-height:1.7;">
-                  🟢 <strong>DXB-L-4082</strong> — Sheikh Zayed Rd (68 km/h • Active Shift)<br/>
-                  🟢 <strong>DXB-L-4109</strong> — DXB Airport T3 Pickup Zone<br/>
-                  🟡 <strong>DXB-L-4094</strong> — Dubai Marina Walk (Parked • Takeover Pending)<br/>
-                  🔴 <strong>DXB-L-4115</strong> — Al Quoz Service Bay (Maintenance)
-                </div>
-                <div style="font-size:10.5px; color:var(--text-muted);">Raw GPS coordinates stored without reverse-geocoding API overhead.</div>
-              </div>
-            </div>
-          </div>
+          `}
         </div>
       `;
     }
@@ -2469,7 +3078,6 @@
       `;
     }
 
-    // Initialize prototype on load
     window.onload = function () {
       selectRole('login');
     };
